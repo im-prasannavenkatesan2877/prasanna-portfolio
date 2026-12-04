@@ -5,6 +5,7 @@ import ScrollProgress from './components/ScrollProgress';
 import CursorSpotlight from './components/CursorSpotlight';
 import Navbar from './components/Navbar';
 import MimiAssistant from './components/MimiAssistant';
+import AmbientMusicPlayer from './components/AmbientMusicPlayer';
 import Home from './sections/Home';
 import About from './sections/About';
 import Skills from './sections/Skills';
@@ -28,15 +29,13 @@ export default function App() {
           <Home />
           <About />
           <Skills />
-          {/* Preserves the original Projects section untouched in look, typography, and color */}
-          <div className="bg-[#071426] font-sans text-[#F5F0E6]">
-            <Projects />
-          </div>
+          <Projects />
           <Certifications />
           <Resume />
           <Contact />
         </main>
 
+        <AmbientMusicPlayer />
         <MimiAssistant />
       </div>
     </MotionConfig>

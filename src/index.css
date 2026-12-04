@@ -100,13 +100,37 @@
   transform-origin: center;
 }
 
+/* Subtle slow gradient border drift for project cards */
+@keyframes borderFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.lavender-border-flow {
+  background: linear-gradient(
+    120deg,
+    rgba(134, 86, 219, 0.28),
+    rgba(164, 91, 240, 0.42),
+    rgba(67, 80, 234, 0.32),
+    rgba(255, 255, 255, 0.85)
+  );
+  background-size: 220% 220%;
+  animation: borderFlow 10s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
   .lavender-ambient-bg,
-  .mimi-blink-overlay {
+  .mimi-blink-overlay,
+  .lavender-border-flow {
     animation: none !important;
   }
 }
