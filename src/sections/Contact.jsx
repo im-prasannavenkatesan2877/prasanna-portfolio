@@ -62,9 +62,14 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative border-t border-[#283B53]/50 bg-[#071426] pt-24 pb-12 lg:pt-28"
+      className="relative border-t border-[#8656DB]/15 bg-[#F0ECFF] pt-24 pb-12 lg:pt-28 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-lavender-grid opacity-55"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT — CONTACT DETAILS */}
           <motion.div
@@ -75,34 +80,38 @@ export default function Contact() {
             className="lg:col-span-6 space-y-8"
           >
             <div className="space-y-3">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[0.14em] text-[#F5F0E6]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/95 bg-white/85 px-4 py-1.5 font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#4350EA] shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[#B9F326]" />
+                Get In Touch
+              </span>
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#11111D]">
                 {contact.heading}
               </h2>
-              <p className="text-lg sm:text-xl font-medium text-[#D6B56D]">
+              <p className="font-body text-lg sm:text-xl font-bold text-[#8656DB]">
                 {contact.supportingStatement}
               </p>
-              <p className="max-w-lg text-sm sm:text-base leading-relaxed text-[#C4D0DE]">
+              <p className="max-w-lg font-body text-sm sm:text-base leading-relaxed text-[#77798A]">
                 {contact.description}
               </p>
             </div>
 
             <div className="space-y-4">
               {/* EMAIL */}
-              <div className="rounded-xl border border-[#283B53] bg-[#13243A]/75 p-5 backdrop-blur-md transition-colors hover:border-[#D6B56D]/55">
+              <div className="rounded-2xl border border-white/95 bg-white/88 p-5 shadow-lavender-card backdrop-blur-md transition-all hover:shadow-lavender-float">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D6B56D]">
+                  <span className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#4350EA]">
                     EMAIL
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 text-xs text-[#8FA8C8] transition-colors hover:text-[#D6B56D]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#F0ECFF] px-3 py-1 font-body text-xs font-semibold text-[#8656DB] transition-colors hover:bg-[#8656DB] hover:text-white"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3.5 w-3.5 text-[#D6B56D]" />
-                        <span className="text-[#D6B56D]">Copied</span>
+                        <Check className="h-3.5 w-3.5" />
+                        <span>Copied</span>
                       </>
                     ) : (
                       <>
@@ -114,9 +123,9 @@ export default function Contact() {
                 </div>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="mt-2 inline-flex items-center gap-2 break-all text-sm sm:text-base font-medium text-[#F5F0E6] transition-colors hover:text-[#D6B56D]"
+                  className="mt-2 inline-flex items-center gap-2 break-all font-body text-sm sm:text-base font-bold text-[#11111D] transition-colors hover:text-[#4350EA]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#8FA8C8]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#8656DB]" />
                   <span>{contact.email}</span>
                 </a>
               </div>
@@ -126,16 +135,16 @@ export default function Contact() {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl border border-[#283B53] bg-[#13243A]/75 p-5 backdrop-blur-md transition-all duration-300 hover:border-[#D6B56D]/60 hover:shadow-gold-subtle"
+                className="group block rounded-2xl border border-white/95 bg-white/88 p-5 shadow-lavender-card backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lavender-float"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D6B56D]">
+                  <span className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#4350EA]">
                     LINKEDIN
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8FA8C8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D6B56D]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#77798A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4350EA]" />
                 </div>
-                <div className="mt-2 flex items-center gap-2 text-sm sm:text-base font-medium text-[#F5F0E6] break-all">
-                  <Linkedin className="h-4 w-4 shrink-0 text-[#8FA8C8]" />
+                <div className="mt-2 flex items-center gap-2 font-body text-sm sm:text-base font-bold text-[#11111D] break-all">
+                  <Linkedin className="h-4 w-4 shrink-0 text-[#8656DB]" />
                   <span className="truncate">{contact.linkedin}</span>
                 </div>
               </a>
@@ -145,16 +154,16 @@ export default function Contact() {
                 href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl border border-[#283B53] bg-[#13243A]/75 p-5 backdrop-blur-md transition-all duration-300 hover:border-[#D6B56D]/60 hover:shadow-gold-subtle"
+                className="group block rounded-2xl border border-white/95 bg-white/88 p-5 shadow-lavender-card backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lavender-float"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D6B56D]">
+                  <span className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#4350EA]">
                     GITHUB
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8FA8C8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D6B56D]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#77798A] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#4350EA]" />
                 </div>
-                <div className="mt-2 flex items-center gap-2 text-sm sm:text-base font-medium text-[#F5F0E6] break-all">
-                  <Github className="h-4 w-4 shrink-0 text-[#8FA8C8]" />
+                <div className="mt-2 flex items-center gap-2 font-body text-sm sm:text-base font-bold text-[#11111D] break-all">
+                  <Github className="h-4 w-4 shrink-0 text-[#8656DB]" />
                   <span className="truncate">{contact.github}</span>
                 </div>
               </a>
@@ -163,7 +172,7 @@ export default function Contact() {
             <div>
               <a
                 href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-3 rounded-full border border-[#D6B56D] bg-[#D6B56D]/15 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.22em] text-[#F5F0E6] transition-all duration-300 hover:bg-[#D6B56D] hover:text-[#071426] hover:shadow-gold-glow"
+                className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#8656DB] via-[#A45BF0] to-[#4350EA] px-7 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-white shadow-violet-glow transition-all duration-300 hover:scale-[1.03] hover:shadow-lavender-float"
               >
                 <Mail className="h-4 w-4" />
                 <span>Send Direct Email</span>
@@ -171,7 +180,7 @@ export default function Contact() {
             </div>
           </motion.div>
 
-          {/* RIGHT — VALIDATED EMAIL COMPOSER FORM (Real mailto dispatch, no fake backend success) */}
+          {/* RIGHT — VALIDATED EMAIL COMPOSER FORM */}
           <motion.div
             initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -182,13 +191,13 @@ export default function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-[#283B53] bg-[#13243A]/75 p-6 sm:p-8 backdrop-blur-md space-y-5 shadow-card-luxury"
+              className="rounded-3xl border border-white/95 bg-white/90 p-6 sm:p-8 shadow-lavender-float backdrop-blur-xl space-y-5"
             >
               <div className="space-y-1">
-                <h3 className="font-display text-sm tracking-[0.2em] text-[#F5F0E6]">
+                <h3 className="font-heading text-sm font-bold tracking-[0.12em] text-[#11111D]">
                   DRAFT A MESSAGE
                 </h3>
-                <p className="text-xs text-[#8FA8C8]">
+                <p className="font-body text-xs text-[#77798A]">
                   Validates your message and opens it in your email client addressed to Prasanna.
                 </p>
               </div>
@@ -196,7 +205,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-medium uppercase tracking-[0.18em] text-[#C4D0DE] mb-2"
+                  className="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#11111D] mb-2"
                 >
                   Name
                 </label>
@@ -209,17 +218,19 @@ export default function Contact() {
                     if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
                   }}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-[#283B53] bg-[#071426]/80 px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/60 outline-none transition-colors focus:border-[#D6B56D]"
+                  className="w-full rounded-2xl border border-[#8656DB]/20 bg-[#F0ECFF]/70 px-4 py-3 font-body text-sm text-[#11111D] placeholder-[#77798A] outline-none transition-colors focus:border-[#4350EA] focus:bg-white"
                 />
                 {errors.name && (
-                  <p className="mt-1.5 text-xs text-[#D6B56D]">{errors.name}</p>
+                  <p className="mt-1.5 font-body text-xs font-medium text-[#8656DB]">
+                    {errors.name}
+                  </p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-medium uppercase tracking-[0.18em] text-[#C4D0DE] mb-2"
+                  className="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#11111D] mb-2"
                 >
                   Email
                 </label>
@@ -232,17 +243,19 @@ export default function Contact() {
                     if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
                   }}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#283B53] bg-[#071426]/80 px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/60 outline-none transition-colors focus:border-[#D6B56D]"
+                  className="w-full rounded-2xl border border-[#8656DB]/20 bg-[#F0ECFF]/70 px-4 py-3 font-body text-sm text-[#11111D] placeholder-[#77798A] outline-none transition-colors focus:border-[#4350EA] focus:bg-white"
                 />
                 {errors.email && (
-                  <p className="mt-1.5 text-xs text-[#D6B56D]">{errors.email}</p>
+                  <p className="mt-1.5 font-body text-xs font-medium text-[#8656DB]">
+                    {errors.email}
+                  </p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium uppercase tracking-[0.18em] text-[#C4D0DE] mb-2"
+                  className="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#11111D] mb-2"
                 >
                   Message
                 </label>
@@ -255,23 +268,25 @@ export default function Contact() {
                     if (errors.message) setErrors((prev) => ({ ...prev, message: '' }));
                   }}
                   placeholder="Share an opportunity, project idea, or question..."
-                  className="w-full resize-none rounded-xl border border-[#283B53] bg-[#071426]/80 px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/60 outline-none transition-colors focus:border-[#D6B56D]"
+                  className="w-full resize-none rounded-2xl border border-[#8656DB]/20 bg-[#F0ECFF]/70 px-4 py-3 font-body text-sm text-[#11111D] placeholder-[#77798A] outline-none transition-colors focus:border-[#4350EA] focus:bg-white"
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-[#D6B56D]">{errors.message}</p>
+                  <p className="mt-1.5 font-body text-xs font-medium text-[#8656DB]">
+                    {errors.message}
+                  </p>
                 )}
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#D6B56D]/70 bg-[#D6B56D]/15 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F0E6] transition-all duration-300 hover:bg-[#D6B56D] hover:text-[#071426] hover:shadow-gold-subtle"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#8656DB] via-[#A45BF0] to-[#4350EA] px-6 py-3.5 font-body text-xs font-bold uppercase tracking-[0.16em] text-white shadow-violet-glow transition-all duration-300 hover:scale-[1.01] hover:shadow-lavender-float"
               >
                 <Send className="h-4 w-4" />
                 <span>Open in Email Client</span>
               </button>
 
               {statusNotice && (
-                <p className="rounded-lg border border-[#D6B56D]/40 bg-[#071426]/80 px-4 py-3 text-xs leading-relaxed text-[#C4D0DE]">
+                <p className="rounded-2xl border border-[#8656DB]/25 bg-[#F0ECFF] px-4 py-3 font-body text-xs leading-relaxed text-[#11111D]">
                   {statusNotice}
                 </p>
               )}
@@ -280,9 +295,13 @@ export default function Contact() {
         </div>
 
         {/* Footer */}
-        <footer className="mt-20 border-t border-[#283B53]/80 pt-8 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-          <p className="text-sm italic text-[#C4D0DE]">{contact.footerTagline}</p>
-          <p className="text-xs tracking-[0.16em] text-[#8FA8C8]">{contact.copyright}</p>
+        <footer className="mt-20 border-t border-[#8656DB]/15 pt-8 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <p className="font-body text-sm font-medium italic text-[#77798A]">
+            {contact.footerTagline}
+          </p>
+          <p className="font-heading text-xs font-semibold tracking-wider text-[#11111D]/75">
+            {contact.copyright}
+          </p>
         </footer>
       </div>
     </section>

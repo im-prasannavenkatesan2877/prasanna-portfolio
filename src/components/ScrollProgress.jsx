@@ -1,7 +1,7 @@
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 /**
- * Subtle top scroll progress bar in champagne gold.
+ * Top scroll progress indicator in violet-to-electric-blue gradient.
  */
 export default function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -14,7 +14,7 @@ export default function ScrollProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed top-0 left-0 right-0 z-50 h-[2px] origin-left bg-gradient-to-r from-[#D6B56D]/70 via-[#D6B56D] to-[#F5F0E6]/80 pointer-events-none"
+      className="fixed top-0 left-0 right-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#8656DB] via-[#A45BF0] to-[#4350EA] pointer-events-none"
       style={{ scaleX }}
     />
   );

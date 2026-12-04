@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { GraduationCap, Compass } from 'lucide-react';
+import { Compass, GraduationCap } from 'lucide-react';
 import { profileData } from '../data/profile';
 
 export default function About() {
@@ -8,40 +8,40 @@ export default function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex items-center border-t border-[#283B53]/50 bg-[#10243D]/40 py-24 lg:py-28"
+      className="relative min-h-screen flex items-center border-t border-[#8656DB]/15 bg-[#F0ECFF] py-24 lg:py-28 overflow-hidden"
     >
-      <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
+      {/* Subtle square grid accent */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-lavender-grid opacity-55"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* LEFT — PHOTOGRAPH */}
+          {/* LEFT — PHOTOGRAPH WITH 3D LAVENDER LAYERED FRAME */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5"
           >
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              {/* Architectural offset champagne-gold frame accent */}
+              {/* Angled purple-blue 3D backing card */}
               <div
                 aria-hidden="true"
-                className="absolute -top-3 -left-3 h-24 w-24 border-t border-l border-[#D6B56D]/60 rounded-tl-2xl pointer-events-none"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute -bottom-3 -right-3 h-24 w-24 border-b border-r border-[#D6B56D]/60 rounded-br-2xl pointer-events-none"
+                className="absolute -inset-3 -rotate-3 rounded-[2.25rem] bg-gradient-to-br from-[#8656DB]/80 via-[#A45BF0]/70 to-[#4350EA]/80 shadow-lavender-float"
               />
 
-              <div className="relative overflow-hidden rounded-2xl border border-[#283B53] bg-[#13243A] shadow-card-luxury">
-                <img
-                  src={brand.aboutPhotoPath}
-                  alt={brand.aboutPhotoAlt}
-                  loading="lazy"
-                  className="aspect-[4/4.4] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#071426]/65 to-transparent"
-                />
+              <div className="relative overflow-hidden rounded-[2rem] border-4 border-white bg-white p-2 shadow-lavender-float">
+                <div className="overflow-hidden rounded-[1.5rem] bg-[#EAE5FA]">
+                  <img
+                    src={brand.aboutPhotoPath}
+                    alt={brand.aboutPhotoAlt}
+                    loading="lazy"
+                    className="aspect-[4/4.4] w-full object-cover object-top transition-transform duration-700 hover:scale-[1.02]"
+                  />
+                </div>
               </div>
             </div>
           </motion.div>
@@ -51,24 +51,26 @@ export default function About() {
             initial={{ opacity: 0, x: 24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-7 space-y-8"
+            transition={{ duration: 0.65, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 space-y-7"
           >
             <div className="space-y-3">
-              <p className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[0.14em] text-[#F5F0E6]">
-                {about.heading}
-              </p>
-              <h2 className="text-sm sm:text-base font-medium uppercase tracking-[0.26em] text-[#D6B56D]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-[#8656DB]/20 bg-white/85 px-4 py-1.5 font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#4350EA] shadow-sm">
+                <span className="h-2 w-2 rounded-full bg-[#B9F326]" />
                 {about.supportingHeading}
+              </span>
+
+              <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#11111D]">
+                {about.heading}
               </h2>
             </div>
 
-            <div className="space-y-4 border-t border-[#283B53] pt-6">
-              <h3 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8FA8C8]">
+            <div className="rounded-3xl border border-white/95 bg-white/80 p-6 sm:p-8 shadow-lavender-card backdrop-blur-md space-y-4">
+              <h3 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-[#8656DB]">
                 {about.bioTitle}
               </h3>
 
-              <div className="space-y-4 text-base leading-relaxed text-[#C4D0DE]">
+              <div className="space-y-4 font-body text-base leading-relaxed text-[#11111D]/85">
                 {about.paragraphs.map((paragraph, idx) => (
                   <p key={idx}>{paragraph}</p>
                 ))}
@@ -76,32 +78,36 @@ export default function About() {
             </div>
 
             {/* Education & Focus Cards */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 pt-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {about.highlights.map((item, idx) => {
                 const Icon = idx === 0 ? GraduationCap : Compass;
                 return (
-                  <div
+                  <motion.div
                     key={item.label}
-                    className="rounded-xl border border-[#283B53] bg-[#13243A]/80 p-5 backdrop-blur-md transition-colors hover:border-[#D6B56D]/50"
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.25 }}
+                    className="rounded-2xl border border-white/95 bg-white/85 p-5 shadow-lavender-card backdrop-blur-md transition-shadow hover:shadow-lavender-float"
                   >
-                    <div className="flex items-center gap-2.5 text-[11px] font-semibold uppercase tracking-[0.24em] text-[#D6B56D]">
-                      <Icon className="h-4 w-4" />
+                    <div className="flex items-center gap-2.5 font-heading text-[11px] font-bold uppercase tracking-[0.16em] text-[#4350EA]">
+                      <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EAE5FA] text-[#8656DB]">
+                        <Icon className="h-4 w-4" />
+                      </span>
                       <span>{item.label}</span>
                     </div>
-                    <p className="mt-2 text-sm sm:text-base font-medium text-[#F5F0E6]">
+                    <p className="mt-3 font-body text-sm sm:text-base font-bold text-[#11111D]">
                       {item.value}
                     </p>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
 
             {/* Philosophy */}
-            <div className="border-t border-[#283B53] pt-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8FA8C8]">
+            <div className="rounded-2xl border border-[#8656DB]/15 bg-gradient-to-r from-white/85 to-[#EAE5FA]/90 px-6 py-4 shadow-sm">
+              <p className="font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#8656DB]">
                 Philosophy
               </p>
-              <p className="mt-1.5 text-base sm:text-lg font-medium italic text-[#F5F0E6]">
+              <p className="mt-1 font-body text-base sm:text-lg font-semibold italic text-[#11111D]">
                 {about.philosophy}
               </p>
             </div>

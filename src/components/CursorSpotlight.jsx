@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
 
 /**
- * Soft champagne-gold radial cursor spotlight.
- * Automatically disabled on touch devices and when reduced motion is preferred.
+ * Subtle violet-lavender radial spotlight for non-touch desktop cursors.
  */
 export default function CursorSpotlight() {
   const shouldReduceMotion = useReducedMotion();
@@ -51,7 +50,7 @@ export default function CursorSpotlight() {
         x: smoothX,
         y: smoothY,
         background:
-          'radial-gradient(circle, rgba(214, 181, 109, 0.065) 0%, rgba(214, 181, 109, 0.022) 38%, transparent 70%)',
+          'radial-gradient(circle, rgba(134, 86, 219, 0.09) 0%, rgba(67, 80, 234, 0.035) 42%, transparent 70%)',
       }}
     />
   );

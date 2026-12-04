@@ -1,17 +1,13 @@
 /**
  * Central portfolio profile & content configuration.
- * Keep personal details, navigation, and future document slots modular here
- * so sections can evolve without redesigning components.
+ * Preserves authentic student identity, contact links, and modular document slots.
  */
 export const profileData = {
   brand: {
     firstName: 'PRASANNA',
     lastName: 'VENKATESAN',
     fullName: 'Prasanna Venkatesan',
-    greeting: "HELLO, I'M",
     yearStanding: 'Second-Year Computer Science Engineering Student',
-    logoPath: '/images/krishna-logo.png',
-    logoAlt: 'Golden Krishna motif emblem on midnight navy',
     heroPhotoPath: '/images/profile.png',
     heroPhotoAlt: 'Portrait of Prasanna Venkatesan in a dark pinstriped suit',
     aboutPhotoPath: '/images/about-photo.png',
@@ -30,22 +26,29 @@ export const profileData = {
   },
 
   navigation: [
-    { id: 'home', label: 'HOME' },
-    { id: 'about', label: 'ABOUT ME' },
-    { id: 'skills', label: 'SKILLS' },
-    { id: 'projects', label: 'PROJECTS' },
-    { id: 'contact', label: 'CONTACT' },
-    // Future modular slot (keep omitted from rendered nav until document is supplied):
-    // { id: 'documents', label: 'RESUME' }
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'certifications', label: 'Certifications' },
+    { id: 'resume', label: 'Resume' },
+    { id: 'contact', label: 'Contact' },
   ],
 
   /**
-   * Future resume / documents configuration.
-   * Keep null while no document asset is supplied; UI will automatically stay hidden.
+   * Resume PDF configuration.
+   * Place your final PDF inside `public/documents/Prasanna_Venkatesan_Resume.pdf`
+   * and set `resumeUrl` to '/documents/Prasanna_Venkatesan_Resume.pdf' when ready.
    */
   documents: {
+    heading: 'RESUME.',
+    subtitle: 'Academic background, technical foundations, and project journey in one document.',
     resumeUrl: null,
-    resumeLabel: 'Resume',
+    resumeFileName: 'Prasanna_Venkatesan_Resume.pdf',
+    lastUpdated: 'Pending final PDF upload',
+    placeholderTitle: 'Resume PDF In Preparation',
+    placeholderDescription:
+      'My final resume PDF is currently being curated and will be uploaded here soon. Until then, you can explore my skills and projects above or reach out directly via email or LinkedIn.',
   },
 
   about: {

@@ -4,40 +4,40 @@
 
 @layer base {
   html {
-    background-color: #071426;
-    color: #F5F0E6;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background-color: #EAE5FA;
+    color: #11111D;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #071426;
-    color: #F5F0E6;
+    background-color: #EAE5FA;
+    color: #11111D;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Custom refined scrollbar */
   ::-webkit-scrollbar {
-    width: 7px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #071426;
+    background: #EAE5FA;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #283B53;
+    background: rgba(134, 86, 219, 0.35);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #D6B56D;
+    background: #8656DB;
   }
 }
 
-/* Subtle luxury animated navy gradient background */
-@keyframes navyDrift {
+/* Soft ambient Lavender 3D Futurism background */
+@keyframes lavenderDrift {
   0%,
   100% {
     background-position: 0% 50%;
@@ -47,38 +47,40 @@
   }
 }
 
-.luxury-ambient-bg {
+.lavender-ambient-bg {
   background:
-    radial-gradient(circle at 16% 22%, rgba(214, 181, 109, 0.055) 0%, transparent 45%),
-    radial-gradient(circle at 82% 72%, rgba(16, 36, 61, 0.85) 0%, transparent 55%),
-    linear-gradient(135deg, #071426 0%, #0b1c33 48%, #071426 100%);
-  background-size: 160% 160%;
-  animation: navyDrift 22s ease-in-out infinite;
+    radial-gradient(circle at 14% 18%, rgba(164, 91, 240, 0.16) 0%, transparent 44%),
+    radial-gradient(circle at 86% 24%, rgba(67, 80, 234, 0.12) 0%, transparent 46%),
+    radial-gradient(circle at 50% 80%, rgba(134, 86, 219, 0.08) 0%, transparent 50%),
+    linear-gradient(135deg, #EAE5FA 0%, #F0ECFF 52%, #EAE5FA 100%);
+  background-size: 150% 150%;
+  animation: lavenderDrift 24s ease-in-out infinite;
 }
 
-/* Frosted glass panel utility */
-.glass-panel {
-  background: rgba(19, 36, 58, 0.72);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #283B53;
+/* Subtle square grid pattern from visual reference */
+.bg-lavender-grid {
+  background-image:
+    linear-gradient(to right, rgba(134, 86, 219, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(134, 86, 219, 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 
-.glass-nav {
-  background: rgba(7, 20, 38, 0.78);
+/* Frosted white/lavender glass surfaces */
+.glass-lavender {
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(134, 86, 219, 0.18);
 }
 
-/* Subtle architectural grid lines */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(40, 59, 83, 0.16) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(40, 59, 83, 0.16) 1px, transparent 1px);
-  background-size: 72px 72px;
+.glass-lavender-nav {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
 }
 
-/* MIMI subtle blink & float keyframes */
+/* Preserved MIMI subtle blink */
 @keyframes mimiBlink {
   0%,
   92%,
@@ -89,7 +91,7 @@
   95%,
   97% {
     transform: scaleY(1);
-    opacity: 0.7;
+    opacity: 0.65;
   }
 }
 
@@ -103,7 +105,7 @@
     scroll-behavior: auto;
   }
 
-  .luxury-ambient-bg,
+  .lavender-ambient-bg,
   .mimi-blink-overlay {
     animation: none !important;
   }
