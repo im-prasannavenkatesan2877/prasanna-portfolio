@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #071426;
+    color: #F5F0E6;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #071426;
+    color: #F5F0E6;
+    overflow-x: hidden;
+  }
+
+  /* Custom refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #071426;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #283B53;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D6B56D;
+  }
+}
+
+/* Subtle luxury animated navy gradient background */
+@keyframes navyDrift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.luxury-ambient-bg {
+  background:
+    radial-gradient(circle at 16% 22%, rgba(214, 181, 109, 0.055) 0%, transparent 45%),
+    radial-gradient(circle at 82% 72%, rgba(16, 36, 61, 0.85) 0%, transparent 55%),
+    linear-gradient(135deg, #071426 0%, #0b1c33 48%, #071426 100%);
+  background-size: 160% 160%;
+  animation: navyDrift 22s ease-in-out infinite;
+}
+
+/* Frosted glass panel utility */
+.glass-panel {
+  background: rgba(19, 36, 58, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #283B53;
+}
+
+.glass-nav {
+  background: rgba(7, 20, 38, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Subtle architectural grid lines */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(40, 59, 83, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 59, 83, 0.16) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* MIMI subtle blink & float keyframes */
+@keyframes mimiBlink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  95%,
+  97% {
+    transform: scaleY(1);
+    opacity: 0.7;
+  }
+}
+
+.mimi-blink-overlay {
+  animation: mimiBlink 5.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .luxury-ambient-bg,
+  .mimi-blink-overlay {
+    animation: none !important;
+  }
+}
