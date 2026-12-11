@@ -1,13 +1,7 @@
 /**
  * Central portfolio profile & content configuration.
- * Preserves authentic student identity, contact links, and modular document slots.
- */
-
-/**
- * Shared personal photograph path used by BOTH the Home/Hero and About Me sections.
- * Source file imported from: C:\Users\prasa\Downloads\Prasanna.jpeg -> public/images/Prasanna.jpeg
- * To update the photograph in the future, replace `/images/Prasanna.jpeg` in `public/images/`
- * or update this single constant.
+ * Shared portrait path used by BOTH Home/Hero and About Me sections.
+ * Source file: C:\Users\prasa\Downloads\Prasanna.jpeg -> public/images/Prasanna.jpeg
  */
 export const SHARED_PORTRAIT_PATH = '/images/Prasanna.jpeg';
 
@@ -18,17 +12,13 @@ export const profileData = {
     fullName: 'Prasanna Venkatesan',
     greeting: "HELLO, I'M",
     yearStanding: 'Second-Year Computer Science Engineering Student',
-    logoPath: '/images/krishna-logo.png',
-    logoAlt: 'Golden Krishna motif emblem on midnight navy',
 
-    // Hero photograph (uses shared portrait, with independent framing controls)
+    // Shared portrait reused in both Hero and About Me with independent framing
     heroPhotoPath: SHARED_PORTRAIT_PATH,
     heroPhotoAlt: 'Portrait of Prasanna Venkatesan',
     heroPhotoPosition: 'object-[50%_18%]',
     heroPhotoAspect: 'aspect-[4/5]',
 
-    // About Me photograph (intentionally uses the exact same portrait file as Hero,
-    // with independent positioning and aspect ratio controls)
     aboutPhotoPath: SHARED_PORTRAIT_PATH,
     aboutPhotoAlt: 'Portrait of Prasanna Venkatesan',
     aboutPhotoPosition: 'object-[50%_14%]',
@@ -46,36 +36,36 @@ export const profileData = {
     reference: 'BHAGAVAD GITA · 2.47',
   },
 
+  // Strictly limited to the 7 requested sections in exact order
   navigation: [
-    { id: 'home', label: 'HOME' },
-    { id: 'about', label: 'ABOUT ME' },
-    { id: 'skills', label: 'SKILLS' },
-    { id: 'projects', label: 'PROJECTS' },
-    { id: 'certifications', label: 'CERTIFICATIONS' },
-    { id: 'resume', label: 'RESUME' },
-    { id: 'contact', label: 'CONTACT' },
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About Me' },
+    { id: 'skills', label: 'Skills' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'certifications', label: 'Certifications' },
+    { id: 'resume', label: 'Resume' },
+    { id: 'contact', label: 'Contact' },
   ],
 
   /**
    * Resume PDF configuration.
-   * Source file imported from: C:\Users\prasa\Downloads\Prasanna_V_Resume.pdf
+   * Source file: C:\Users\prasa\Downloads\Prasanna_V_Resume (1).pdf
    * -> public/documents/Prasanna_V_Resume.pdf
    */
   documents: {
-    cardTitle: 'My Resume',
-    heading: 'MY RESUME',
-    subtitle: 'Academic background, technical foundations, and project journey in one document.',
+    heading: 'Resume',
+    subtitle:
+      'View my resume directly online or download a PDF copy for further review.',
     resumeUrl: '/documents/Prasanna_V_Resume.pdf',
     resumeFileName: 'Prasanna_V_Resume.pdf',
-    lastUpdated: 'Available (PDF)',
-    placeholderTitle: 'Resume PDF In Preparation',
-    placeholderDescription:
-      'My final resume PDF will be uploaded here soon. Until then, you can explore my skills and projects above or reach out directly via email or LinkedIn.',
+    unavailableTitle: 'Resume Currently Unavailable',
+    unavailableDescription:
+      'The resume PDF could not be loaded right now. This section is ready once the file is available.',
   },
 
   about: {
-    heading: 'ABOUT ME.',
-    supportingHeading: 'THE PERSON BEHIND THE CODE.',
+    heading: 'About Me',
+    supportingHeading: 'The person behind the code.',
     bioTitle: 'About Prasanna',
     paragraphs: [
       'Prasanna Venkatesan is a Computer Science Engineering student with a growing interest in Software Engineering and Artificial Intelligence.',
@@ -97,7 +87,7 @@ export const profileData = {
   },
 
   contact: {
-    heading: "LET'S CONNECT.",
+    heading: "Let's Connect.",
     supportingStatement: 'Ideas begin with conversations.',
     description:
       'Open to internship opportunities, collaborations and meaningful projects.',

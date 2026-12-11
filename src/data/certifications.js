@@ -1,49 +1,47 @@
 /**
- * Modular certifications & academic presentations data.
- * All four verified entries live inside the existing Certifications section.
- * Files imported into `public/certificates/` from supplied local paths.
+ * Certifications data — sequential order 01..04.
+ * Exact file paths mapped from supplied documents:
+ * 01 -> C:\Users\prasa\Downloads\Basics of pythom.jpeg
+ * 02 -> C:\Users\prasa\Pictures\Screenshots\nptel.png
+ * 03 -> C:\Users\prasa\Downloads\velammal campus.jpeg
+ * 04 -> C:\Users\prasa\Downloads\poster.jpeg
  */
 export const certificationsSectionData = {
-  heading: 'CERTIFICATIONS.',
-  subtitle:
-    'Verified coursework certificates and academic presentations.',
+  heading: 'Certifications',
+  subtitle: 'A sequential record of verified certificates and academic presentations.',
 };
 
 export const certificationsData = [
   {
     id: 'basics-of-python',
+    number: '01',
     title: 'Basics of Python',
-    category: 'Certificate',
-    institution: null,
-    assetPath: '/certificates/basics-of-python.jpeg',
-    actionLabel: 'View Certificate',
-    previewAlt: 'Basics of Python certificate preview',
+    filePath: '/certificates/basics-of-python.jpeg',
+    downloadName: 'Basics_of_Python_Certificate.jpeg',
+    fileType: 'image',
   },
   {
     id: 'nptel-programming-in-java',
-    title: 'NPTEL — Programming in Java',
-    category: 'Certificate',
-    institution: null,
-    assetPath: '/certificates/nptel-java.png',
-    actionLabel: 'View Certificate',
-    previewAlt: 'NPTEL Programming in Java certificate preview',
+    title: 'NPTEL: Programming in Java',
+    number: '02',
+    filePath: '/certificates/nptel-java.png',
+    downloadName: 'NPTEL_Programming_in_Java.png',
+    fileType: 'image',
   },
   {
-    id: 'poster-presentation-panimalar',
-    title: 'Poster Presentation',
-    category: 'Academic Presentation',
-    institution: 'Panimalar Engineering College',
-    assetPath: '/certificates/poster-presentation.jpeg',
-    actionLabel: 'View',
-    previewAlt: 'Poster Presentation at Panimalar Engineering College preview',
-  },
-  {
-    id: 'paper-presentation-velammal',
+    id: 'paper-presentation',
+    number: '03',
     title: 'Paper Presentation',
-    category: 'Academic Presentation',
-    institution: 'Velammal Engineering College',
-    assetPath: '/certificates/paper-presentation.jpeg',
-    actionLabel: 'View',
-    previewAlt: 'Paper Presentation at Velammal Engineering College preview',
+    filePath: '/certificates/paper-presentation.jpeg',
+    downloadName: 'Paper_Presentation.jpeg',
+    fileType: 'image',
+  },
+  {
+    id: 'poster-presentation',
+    number: '04',
+    title: 'Poster Presentation',
+    filePath: '/certificates/poster-presentation.jpeg',
+    downloadName: 'Poster_Presentation.jpeg',
+    fileType: 'image',
   },
 ];

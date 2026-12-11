@@ -4,41 +4,40 @@
 
 @layer base {
   html {
-    background-color: #071426;
-    color: #F5F0E6;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background-color: #FAF8F5;
+    color: #211D1A;
+    font-family: 'Inter', system-ui, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #071426;
-    color: #F5F0E6;
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    background-color: #FAF8F5;
+    color: #211D1A;
+    font-family: 'Inter', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
-  /* Custom refined scrollbar */
   ::-webkit-scrollbar {
-    width: 7px;
+    width: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #040B16;
+    background: #F8F5EF;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #283B53;
+    background: rgba(243, 108, 67, 0.35);
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #D6B56D;
+    background: #F36C43;
   }
 }
 
-/* Subtle luxury animated navy + royal-blue + black ambient background */
-@keyframes navyDrift {
+/* Warm ambient peach, coral, cream & ivory mesh background */
+@keyframes warmMeshDrift {
   0%,
   100% {
     background-position: 0% 50%;
@@ -48,117 +47,64 @@
   }
 }
 
-.luxury-ambient-bg {
+.warm-ambient-bg {
   background:
-    radial-gradient(circle at 16% 18%, rgba(214, 181, 109, 0.06) 0%, transparent 45%),
-    radial-gradient(circle at 82% 68%, rgba(20, 49, 91, 0.65) 0%, transparent 55%),
-    radial-gradient(circle at 50% 100%, rgba(4, 11, 22, 0.9) 0%, transparent 60%),
-    linear-gradient(135deg, #040B16 0%, #071426 42%, #0D203B 72%, #06101E 100%);
-  background-size: 160% 160%;
-  animation: navyDrift 24s ease-in-out infinite;
+    radial-gradient(circle at 82% 16%, rgba(251, 232, 225, 0.92) 0%, transparent 46%),
+    radial-gradient(circle at 14% 26%, rgba(243, 108, 67, 0.07) 0%, transparent 42%),
+    radial-gradient(circle at 74% 78%, rgba(251, 232, 225, 0.72) 0%, transparent 48%),
+    linear-gradient(135deg, #FAF8F5 0%, #F8F5EF 52%, #FAF8F5 100%);
+  background-size: 150% 150%;
+  animation: warmMeshDrift 26s ease-in-out infinite;
 }
 
-/* Frosted glass panel utility */
-.glass-panel {
-  background: rgba(19, 36, 58, 0.72);
+/* Frosted warm navigation bar */
+.glass-warm-nav {
+  background: rgba(250, 248, 245, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(33, 29, 26, 0.08);
+}
+
+/* Light glassmorphism card surface with ~16px blur and orange spotlight border on hover */
+.glass-warm-card {
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid #283B53;
+  border: 1px solid rgba(33, 29, 26, 0.08);
+  box-shadow: 0 14px 36px rgba(33, 29, 26, 0.05), 0 2px 8px rgba(33, 29, 26, 0.02);
 }
 
-/* Translucent white frosted glassmorphism (8-12% white opacity) for Skills */
-.glass-frosted-skill {
-  background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+.glass-warm-card:hover {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(243, 108, 67, 0.35);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 18px 42px rgba(3, 9, 19, 0.45);
+    0 20px 44px rgba(33, 29, 26, 0.08),
+    0 8px 24px rgba(243, 108, 67, 0.1);
 }
 
-.glass-frosted-skill:hover {
-  background: rgba(255, 255, 255, 0.115);
-  border-color: rgba(214, 181, 109, 0.45);
-  box-shadow:
-    inset 0 1px 0 rgba(250, 240, 202, 0.2),
-    0 20px 48px rgba(3, 9, 19, 0.52),
-    0 0 24px rgba(214, 181, 109, 0.14);
-}
-
-.glass-nav {
-  background: rgba(5, 13, 27, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-}
-
-/* Subtle architectural grid lines */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(40, 59, 83, 0.18) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(40, 59, 83, 0.18) 1px, transparent 1px);
-  background-size: 72px 72px;
-}
-
-/* Extremely subtle moving film grain overlay (transform-only for performance) */
-@keyframes filmGrainDrift {
+/* Subtle 2-4% opacity film-grain overlay (transform-only) */
+@keyframes filmGrainShift {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
   25% {
-    transform: translate3d(-1.5%, 1%, 0);
+    transform: translate3d(-1.2%, 0.8%, 0);
   }
   50% {
-    transform: translate3d(1%, -1.5%, 0);
+    transform: translate3d(0.8%, -1.2%, 0);
   }
   75% {
-    transform: translate3d(-1%, -1%, 0);
+    transform: translate3d(-0.8%, -0.8%, 0);
   }
 }
 
-.cinematic-grain {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+.warm-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
   background-size: 180px 180px;
-  opacity: 0.045;
-  animation: filmGrainDrift 7s steps(4) infinite;
+  opacity: 0.03;
+  animation: filmGrainShift 8s steps(4) infinite;
   will-change: transform;
-}
-
-/* Slow Ken Burns subtle zoom for Hero portrait */
-@keyframes kenBurnsSlow {
-  0%,
-  100% {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: scale(1.045) translate3d(0, -0.5%, 0);
-  }
-}
-
-.ken-burns-slow {
-  animation: kenBurnsSlow 20s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* Preserved MIMI subtle blink */
-@keyframes mimiBlink {
-  0%,
-  92%,
-  100% {
-    transform: scaleY(0);
-    opacity: 0;
-  }
-  95%,
-  97% {
-    transform: scaleY(1);
-    opacity: 0.7;
-  }
-}
-
-.mimi-blink-overlay {
-  animation: mimiBlink 5.2s ease-in-out infinite;
-  transform-origin: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -166,10 +112,8 @@
     scroll-behavior: auto;
   }
 
-  .luxury-ambient-bg,
-  .cinematic-grain,
-  .ken-burns-slow,
-  .mimi-blink-overlay {
+  .warm-ambient-bg,
+  .warm-film-grain {
     animation: none !important;
   }
 }

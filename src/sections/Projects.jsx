@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import ProjectCard from '../components/ProjectCard';
 import { projectsData, projectsSectionData } from '../data/projects';
-import { CINEMATIC_EASE, CINEMATIC_VIEWPORT } from '../utils/motion';
+import { scrollReveal } from '../utils/motion';
 
 export default function Projects() {
   const shouldReduceMotion = useReducedMotion();
@@ -9,20 +9,27 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="relative border-t border-[#283B53]/50 bg-[#10243D]/35 py-24 lg:py-28"
+      className="relative border-t border-[#211D1A]/8 bg-[#F8F5EF]/85 py-24 lg:py-28 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10 space-y-12">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-24 left-12 h-80 w-80 rounded-full bg-[#FBE8E1] blur-[100px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-5 sm:px-8 lg:px-10 space-y-12">
         <motion.div
-          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={CINEMATIC_VIEWPORT}
-          transition={{ duration: 0.7, ease: CINEMATIC_EASE }}
-          className="space-y-3"
+          {...(shouldReduceMotion ? {} : scrollReveal(0))}
+          className="max-w-3xl space-y-3"
         >
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[0.14em] text-[#F5F0E6]">
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#FBE8E1] px-4 py-1.5 text-xs font-semibold text-[#EB603D]">
+            Projects
+          </span>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#211D1A]">
             {projectsSectionData.heading}
           </h2>
-          <div className="h-[1px] w-24 bg-[#D6B56D]/70" aria-hidden="true" />
+          <p className="text-base sm:text-lg leading-relaxed text-[#817A73]">
+            {projectsSectionData.subtitle}
+          </p>
         </motion.div>
 
         <div className="space-y-6">

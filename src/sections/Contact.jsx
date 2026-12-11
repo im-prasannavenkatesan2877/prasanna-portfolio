@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { profileData } from '../data/profile';
-import { CINEMATIC_EASE, CINEMATIC_VIEWPORT } from '../utils/motion';
+import MagneticButton from '../components/MagneticButton';
+import { scrollReveal } from '../utils/motion';
 
 export default function Contact() {
   const shouldReduceMotion = useReducedMotion();
@@ -64,42 +65,42 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden border-t border-[#283B53]/55 bg-[#071426] pt-24 pb-12 lg:pt-28"
+      className="relative border-t border-[#211D1A]/8 bg-[#FAF8F5] pt-24 pb-12 lg:pt-28 overflow-hidden"
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* LEFT — CONTACT DETAILS */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={CINEMATIC_VIEWPORT}
-            transition={{ duration: 0.7, ease: CINEMATIC_EASE }}
+            {...(shouldReduceMotion ? {} : scrollReveal(0))}
             className="lg:col-span-6 space-y-8"
           >
             <div className="space-y-3">
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[0.14em] text-white">
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#FBE8E1] px-4 py-1.5 text-xs font-semibold text-[#EB603D]">
+                Get In Touch
+              </span>
+              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#211D1A]">
                 {contact.heading}
               </h2>
-              <p className="text-lg sm:text-xl font-medium text-[#D6B56D]">
+              <p className="text-lg sm:text-xl font-bold text-[#F36C43]">
                 {contact.supportingStatement}
               </p>
-              <p className="max-w-lg text-sm sm:text-base leading-relaxed text-[#C4D0DE]">
+              <p className="max-w-lg text-sm sm:text-base leading-relaxed text-[#817A73]">
                 {contact.description}
               </p>
             </div>
 
             <div className="space-y-4">
               {/* EMAIL */}
-              <div className="rounded-xl border border-[#283B53] bg-[#13243A]/75 p-5 backdrop-blur-md transition-all duration-300 hover:border-[#D6B56D]/55 hover:shadow-gold-subtle">
+              <div className="glass-warm-card rounded-2xl p-5 transition-all duration-300">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8FA8C8]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#EB603D]">
                     EMAIL
                   </span>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 rounded-full border border-[#283B53] bg-[#071426]/80 px-3 py-1 text-xs font-medium text-[#D6B56D] transition-colors hover:border-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#071426] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[#FBE8E1] px-3 py-1 text-xs font-semibold text-[#EB603D] transition-colors hover:bg-[#F36C43] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F36C43]"
                   >
                     {copiedEmail ? (
                       <>
@@ -116,9 +117,9 @@ export default function Contact() {
                 </div>
                 <a
                   href={`mailto:${contact.email}`}
-                  className="mt-2 inline-flex items-center gap-2 break-all text-sm sm:text-base font-medium text-[#F5F0E6] transition-colors hover:text-[#D6B56D]"
+                  className="mt-2 inline-flex items-center gap-2 break-all text-sm sm:text-base font-bold text-[#211D1A] transition-colors hover:text-[#EB603D]"
                 >
-                  <Mail className="h-4 w-4 shrink-0 text-[#D6B56D]" />
+                  <Mail className="h-4 w-4 shrink-0 text-[#F36C43]" />
                   <span>{contact.email}</span>
                 </a>
               </div>
@@ -128,16 +129,16 @@ export default function Contact() {
                 href={contact.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl border border-[#283B53] bg-[#13243A]/75 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D6B56D]/55 hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+                className="glass-warm-card group block rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8FA8C8]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#EB603D]">
                     LINKEDIN
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8FA8C8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D6B56D]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#817A73] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F36C43]" />
                 </div>
-                <div className="mt-2 flex items-center gap-2 text-sm sm:text-base font-medium text-[#F5F0E6] break-all">
-                  <Linkedin className="h-4 w-4 shrink-0 text-[#D6B56D]" />
+                <div className="mt-2 flex items-center gap-2 text-sm sm:text-base font-bold text-[#211D1A] break-all">
+                  <Linkedin className="h-4 w-4 shrink-0 text-[#F36C43]" />
                   <span className="truncate">{contact.linkedin}</span>
                 </div>
               </a>
@@ -147,50 +148,49 @@ export default function Contact() {
                 href={contact.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group block rounded-xl border border-[#283B53] bg-[#13243A]/75 p-5 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:border-[#D6B56D]/55 hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+                className="glass-warm-card group block rounded-2xl p-5 transition-all duration-300 hover:-translate-y-0.5"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8FA8C8]">
+                  <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#EB603D]">
                     GITHUB
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[#8FA8C8] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#D6B56D]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#817A73] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#F36C43]" />
                 </div>
-                <div className="mt-2 flex items-center gap-2 text-sm sm:text-base font-medium text-[#F5F0E6] break-all">
-                  <Github className="h-4 w-4 shrink-0 text-[#D6B56D]" />
+                <div className="mt-2 flex items-center gap-2 text-sm sm:text-base font-bold text-[#211D1A] break-all">
+                  <Github className="h-4 w-4 shrink-0 text-[#F36C43]" />
                   <span className="truncate">{contact.github}</span>
                 </div>
               </a>
             </div>
 
             <div>
-              <a
-                href={`mailto:${contact.email}`}
-                className="inline-flex items-center gap-3 rounded-xl border border-[#D6B56D]/70 bg-[#D6B56D]/15 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F0E6] transition-all duration-300 hover:bg-[#D6B56D] hover:text-[#071426] hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
-              >
-                <Mail className="h-4 w-4" />
-                <span>Send Direct Email</span>
-              </a>
+              <MagneticButton>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="inline-flex items-center gap-3 rounded-full bg-[#F36C43] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-coral-glow transition-all duration-300 hover:bg-[#EB603D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F36C43] focus-visible:ring-offset-2"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>Send Direct Email</span>
+                </a>
+              </MagneticButton>
             </div>
           </motion.div>
 
           {/* RIGHT — VALIDATED EMAIL COMPOSER FORM */}
           <motion.div
-            initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={CINEMATIC_VIEWPORT}
-            transition={{ duration: 0.7, delay: 0.1, ease: CINEMATIC_EASE }}
+            {...(shouldReduceMotion ? {} : scrollReveal(0.1))}
             className="lg:col-span-6"
           >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-[#283B53] bg-[#13243A]/80 p-6 sm:p-8 shadow-card-luxury backdrop-blur-xl space-y-5"
+              className="glass-warm-card rounded-3xl p-6 sm:p-8 shadow-warm-float space-y-5"
             >
               <div className="space-y-1">
-                <h3 className="font-display text-sm tracking-[0.16em] text-[#D6B56D]">
+                <h3 className="font-display text-sm font-bold tracking-[0.1em] text-[#211D1A]">
                   DRAFT A MESSAGE
                 </h3>
-                <p className="text-xs text-[#8FA8C8]">
+                <p className="text-xs text-[#817A73]">
                   Validates your message and opens it in your email client addressed to Prasanna.
                 </p>
               </div>
@@ -198,7 +198,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs font-medium uppercase tracking-[0.18em] text-[#C4D0DE] mb-2"
+                  className="block text-xs font-bold uppercase tracking-[0.14em] text-[#211D1A] mb-2"
                 >
                   Name
                 </label>
@@ -211,17 +211,19 @@ export default function Contact() {
                     if (errors.name) setErrors((prev) => ({ ...prev, name: '' }));
                   }}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-[#283B53] bg-[#071426]/80 px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/65 outline-none transition-colors focus:border-[#D6B56D]"
+                  className="w-full rounded-2xl border border-[#211D1A]/10 bg-[#FAF8F5] px-4 py-3 text-sm text-[#211D1A] placeholder-[#817A73] outline-none transition-colors focus:border-[#F36C43] focus:bg-white"
                 />
                 {errors.name && (
-                  <p className="mt-1.5 text-xs text-[#D6B56D]">{errors.name}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[#EB603D]">
+                    {errors.name}
+                  </p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs font-medium uppercase tracking-[0.18em] text-[#C4D0DE] mb-2"
+                  className="block text-xs font-bold uppercase tracking-[0.14em] text-[#211D1A] mb-2"
                 >
                   Email
                 </label>
@@ -234,17 +236,19 @@ export default function Contact() {
                     if (errors.email) setErrors((prev) => ({ ...prev, email: '' }));
                   }}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-[#283B53] bg-[#071426]/80 px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/65 outline-none transition-colors focus:border-[#D6B56D]"
+                  className="w-full rounded-2xl border border-[#211D1A]/10 bg-[#FAF8F5] px-4 py-3 text-sm text-[#211D1A] placeholder-[#817A73] outline-none transition-colors focus:border-[#F36C43] focus:bg-white"
                 />
                 {errors.email && (
-                  <p className="mt-1.5 text-xs text-[#D6B56D]">{errors.email}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[#EB603D]">
+                    {errors.email}
+                  </p>
                 )}
               </div>
 
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs font-medium uppercase tracking-[0.18em] text-[#C4D0DE] mb-2"
+                  className="block text-xs font-bold uppercase tracking-[0.14em] text-[#211D1A] mb-2"
                 >
                   Message
                 </label>
@@ -257,23 +261,25 @@ export default function Contact() {
                     if (errors.message) setErrors((prev) => ({ ...prev, message: '' }));
                   }}
                   placeholder="Share an opportunity, project idea, or question..."
-                  className="w-full resize-none rounded-xl border border-[#283B53] bg-[#071426]/80 px-4 py-3 text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/65 outline-none transition-colors focus:border-[#D6B56D]"
+                  className="w-full resize-none rounded-2xl border border-[#211D1A]/10 bg-[#FAF8F5] px-4 py-3 text-sm text-[#211D1A] placeholder-[#817A73] outline-none transition-colors focus:border-[#F36C43] focus:bg-white"
                 />
                 {errors.message && (
-                  <p className="mt-1.5 text-xs text-[#D6B56D]">{errors.message}</p>
+                  <p className="mt-1.5 text-xs font-medium text-[#EB603D]">
+                    {errors.message}
+                  </p>
                 )}
               </div>
 
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#D6B56D]/70 bg-[#D6B56D]/15 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5F0E6] transition-all duration-300 hover:bg-[#D6B56D] hover:text-[#071426] hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#F36C43] px-6 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white shadow-coral-glow transition-all duration-300 hover:bg-[#EB603D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F36C43] focus-visible:ring-offset-2"
               >
                 <Send className="h-4 w-4" />
                 <span>Open in Email Client</span>
               </button>
 
               {statusNotice && (
-                <p className="rounded-lg border border-[#D6B56D]/40 bg-[#071426]/80 px-4 py-3 text-xs leading-relaxed text-[#C4D0DE]">
+                <p className="rounded-2xl border border-[#F36C43]/25 bg-[#FBE8E1]/55 px-4 py-3 text-xs leading-relaxed text-[#211D1A]">
                   {statusNotice}
                 </p>
               )}
@@ -281,10 +287,14 @@ export default function Contact() {
           </motion.div>
         </div>
 
-        {/* Footer */}
-        <footer className="mt-20 border-t border-[#283B53]/80 pt-8 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
-          <p className="text-sm italic text-[#C4D0DE]">{contact.footerTagline}</p>
-          <p className="text-xs tracking-[0.16em] text-[#8FA8C8]">{contact.copyright}</p>
+        {/* Clean Footer (No Krishna logo, no extra sections) */}
+        <footer className="mt-20 border-t border-[#211D1A]/8 pt-8 flex flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+          <p className="text-sm font-medium italic text-[#817A73]">
+            {contact.footerTagline}
+          </p>
+          <p className="font-display text-xs font-semibold tracking-wider text-[#211D1A]/75">
+            {contact.copyright}
+          </p>
         </footer>
       </div>
     </section>

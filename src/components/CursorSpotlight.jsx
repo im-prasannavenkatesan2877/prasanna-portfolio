@@ -2,9 +2,8 @@ import { useEffect, useState } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 
 /**
- * Subtle champagne-gold cursor-follow spotlight for desktop pointer devices.
- * Preserves the normal system pointer, disables automatically on touch devices,
- * and respects prefers-reduced-motion.
+ * Soft orange/coral cursor-follow spotlight for desktop pointer devices.
+ * Preserves the normal system pointer and never interferes with clicks or text selection.
  */
 export default function CursorSpotlight() {
   const shouldReduceMotion = useReducedMotion();
@@ -13,9 +12,8 @@ export default function CursorSpotlight() {
   const mouseX = useMotionValue(-500);
   const mouseY = useMotionValue(-500);
 
-  // Slight spring lag for polished cinematic feel
-  const smoothX = useSpring(mouseX, { stiffness: 140, damping: 24, mass: 0.45 });
-  const smoothY = useSpring(mouseY, { stiffness: 140, damping: 24, mass: 0.45 });
+  const smoothX = useSpring(mouseX, { stiffness: 150, damping: 24, mass: 0.45 });
+  const smoothY = useSpring(mouseY, { stiffness: 150, damping: 24, mass: 0.45 });
 
   useEffect(() => {
     if (shouldReduceMotion) {
@@ -36,8 +34,8 @@ export default function CursorSpotlight() {
     hoverQuery.addEventListener('change', updateCapability);
 
     const handleMouseMove = (event) => {
-      mouseX.set(event.clientX - 210);
-      mouseY.set(event.clientY - 210);
+      mouseX.set(event.clientX - 200);
+      mouseY.set(event.clientY - 200);
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
@@ -53,12 +51,12 @@ export default function CursorSpotlight() {
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-10 h-[420px] w-[420px] rounded-full mix-blend-screen"
+      className="pointer-events-none fixed top-0 left-0 z-10 h-[400px] w-[400px] rounded-full"
       style={{
         x: smoothX,
         y: smoothY,
         background:
-          'radial-gradient(circle, rgba(250, 240, 202, 0.065) 0%, rgba(214, 181, 109, 0.085) 26%, rgba(214, 181, 109, 0.025) 52%, transparent 72%)',
+          'radial-gradient(circle, rgba(243, 108, 67, 0.11) 0%, rgba(251, 232, 225, 0.22) 34%, transparent 70%)',
       }}
     />
   );
