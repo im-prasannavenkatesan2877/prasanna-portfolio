@@ -2,10 +2,11 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { profileData } from '../data/profile';
+import { CINEMATIC_EASE } from '../utils/motion';
 
 /**
- * Rounded floating glass navigation bar with active-section pill indicator
- * and responsive mobile drawer.
+ * Dark Navy glassmorphic navigation bar with active section tracking,
+ * animated champagne-gold underline, and responsive mobile drawer.
  */
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState('home');
@@ -14,7 +15,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 28);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -23,6 +24,18 @@ export default function Navbar() {
 
   useEffect(() => {
     const sectionIds = profileData.navigation.map((item) => item.id);
+    const visibleMap = new Map();
+
+    const updateActive = () => {
+      // Prefer the deepest intersecting section (so #resume inside #certifications highlights cleanly)
+      for (let i = sectionIds.length - 1; i >= 0; i -= 1) {
+        if (visibleMap.get(sectionIds[i])) {
+          setActiveSection(sectionIds[i]);
+          return;
+        }
+      }
+    };
+
     const observers = [];
 
     sectionIds.forEach((id) => {
@@ -32,13 +45,12 @@ export default function Navbar() {
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
+            visibleMap.set(id, entry.isIntersecting);
           });
+          updateActive();
         },
         {
-          rootMargin: '-32% 0px -52% 0px',
+          rootMargin: '-30% 0px -45% 0px',
           threshold: 0.01,
         }
       );
@@ -61,14 +73,16 @@ export default function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-4 pt-4 sm:px-6 lg:px-10 pointer-events-none">
+    <header
+      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? 'glass-nav border-b border-[#283B53]/85 shadow-[0_12px_32px_rgba(3,9,19,0.55)]'
+          : 'bg-gradient-to-b from-[#040B16]/90 via-[#071426]/45 to-transparent'
+      }`}
+    >
       <nav
         aria-label="Primary navigation"
-        className={`pointer-events-auto mx-auto flex max-w-6xl items-center justify-between rounded-full px-4 py-2.5 sm:px-6 transition-all duration-300 ${
-          scrolled
-            ? 'glass-lavender-nav shadow-lavender-card'
-            : 'bg-white/65 backdrop-blur-md border border-white/75 shadow-sm'
-        }`}
+        className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10"
       >
         <a
           href="#home"
@@ -76,18 +90,16 @@ export default function Navbar() {
             e.preventDefault();
             handleNavClick('home');
           }}
-          className="group flex items-center gap-2.5 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8656DB]"
+          className="group flex items-center gap-3 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#8656DB] via-[#A45BF0] to-[#4350EA] font-heading text-xs font-extrabold text-white shadow-sm transition-transform duration-300 group-hover:scale-105">
-            PV
-          </span>
-          <span className="hidden sm:inline font-heading text-xs font-bold tracking-tight text-[#11111D]">
-            Prasanna
+          <span className="inline-block h-2 w-2 rotate-45 border border-[#D6B56D] bg-[#D6B56D]/25 transition-transform duration-300 group-hover:rotate-90" />
+          <span className="font-display text-xs tracking-[0.26em] text-[#F5F0E6] transition-colors group-hover:text-[#D6B56D]">
+            PV.
           </span>
         </a>
 
-        {/* Desktop Rounded Nav Pills */}
-        <ul className="hidden lg:flex items-center gap-1">
+        {/* Desktop Navigation */}
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
           {profileData.navigation.map((item) => {
             const isActive = activeSection === item.id;
             return (
@@ -98,20 +110,20 @@ export default function Navbar() {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`relative z-10 inline-block rounded-full px-3.5 py-2 font-body text-xs font-semibold tracking-wide transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8656DB] ${
+                  className={`relative py-2 text-[11px] xl:text-xs font-medium tracking-[0.2em] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D] rounded ${
                     isActive
-                      ? 'text-white'
-                      : 'text-[#11111D]/80 hover:text-[#4350EA]'
+                      ? 'text-[#D6B56D]'
+                      : 'text-[#F5F0E6]/85 hover:text-[#D6B56D]'
                   }`}
                 >
+                  {item.label}
                   {isActive && (
                     <motion.span
-                      layoutId="activeNavPill"
-                      transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-                      className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#8656DB] via-[#A45BF0] to-[#4350EA] shadow-sm"
+                      layoutId="activeNavUnderline"
+                      transition={{ type: 'spring', stiffness: 360, damping: 32 }}
+                      className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#D6B56D]/40 via-[#D6B56D] to-[#D6B56D]/40 shadow-[0_0_10px_rgba(214,181,109,0.5)]"
                     />
                   )}
-                  {item.label}
                 </a>
               </li>
             );
@@ -125,24 +137,24 @@ export default function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          className="lg:hidden inline-flex items-center justify-center rounded-full border border-[#8656DB]/25 bg-white/90 p-2 text-[#11111D] shadow-sm transition-colors hover:border-[#8656DB] hover:text-[#4350EA]"
+          className="lg:hidden inline-flex items-center justify-center rounded-lg border border-[#283B53] bg-[#13243A]/85 p-2 text-[#F5F0E6] transition-colors hover:border-[#D6B56D]/60 hover:text-[#D6B56D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </nav>
 
-      {/* Mobile Responsive Drawer */}
+      {/* Mobile Responsive Menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             id="mobile-nav-menu"
-            initial={{ opacity: 0, y: -8, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="pointer-events-auto lg:hidden mx-auto mt-3 max-w-6xl overflow-hidden rounded-3xl border border-white/90 bg-white/92 p-3 shadow-lavender-float backdrop-blur-xl"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: CINEMATIC_EASE }}
+            className="lg:hidden overflow-hidden border-t border-[#283B53] bg-[#071426]/95 backdrop-blur-xl"
           >
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            <ul className="flex flex-col px-6 py-4 space-y-1">
               {profileData.navigation.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
@@ -153,14 +165,14 @@ export default function Navbar() {
                         e.preventDefault();
                         handleNavClick(item.id);
                       }}
-                      className={`flex items-center justify-between rounded-2xl px-4 py-3 font-body text-sm font-semibold transition-all ${
+                      className={`flex items-center justify-between rounded-lg px-4 py-3 text-xs font-medium tracking-[0.2em] transition-colors ${
                         isActive
-                          ? 'bg-gradient-to-r from-[#8656DB] to-[#4350EA] text-white shadow-sm'
-                          : 'text-[#11111D]/85 hover:bg-[#F0ECFF] hover:text-[#4350EA]'
+                          ? 'bg-[#13243A] text-[#D6B56D] border border-[#D6B56D]/35'
+                          : 'text-[#C4D0DE] hover:bg-[#10243D]/70 hover:text-[#F5F0E6]'
                       }`}
                     >
                       <span>{item.label}</span>
-                      {isActive && <span className="h-2 w-2 rounded-full bg-[#B9F326]" />}
+                      {isActive && <span className="h-1.5 w-1.5 rounded-full bg-[#D6B56D]" />}
                     </a>
                   </li>
                 );

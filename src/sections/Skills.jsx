@@ -1,64 +1,125 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import SkillCard from '../components/SkillCard';
 import { skillsData } from '../data/skills';
+import { CINEMATIC_EASE, CINEMATIC_VIEWPORT } from '../utils/motion';
+
+const SKILL_CATEGORIES = [
+  {
+    title: 'Languages & Core CS',
+    subtitle: 'Foundational programming & problem solving',
+    ids: ['java', 'python', 'dsa', 'oop'],
+  },
+  {
+    title: 'Data & Scientific Libraries',
+    subtitle: 'Numerical computing & exploratory analysis',
+    ids: ['numpy', 'pandas', 'matplotlib'],
+  },
+  {
+    title: 'Developer Tools',
+    subtitle: 'Daily workflow & version control',
+    ids: ['github', 'cursor', 'vscode'],
+  },
+];
 
 export default function Skills() {
+  const shouldReduceMotion = useReducedMotion();
+  const skillById = new Map(skillsData.currentSkills.map((s) => [s.id, s]));
+
   return (
     <section
       id="skills"
-      className="relative border-t border-[#8656DB]/15 bg-[#EAE5FA] py-24 lg:py-28 overflow-hidden"
+      className="relative overflow-hidden border-t border-[#283B53]/55 bg-gradient-to-b from-[#071426] via-[#0A1E3A] to-[#071426] py-24 lg:py-28"
     >
+      {/* Subtle royal-blue & champagne-gold depth lights behind frosted glass */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-0 h-80 w-80 rounded-full bg-[#A45BF0]/15 blur-3xl"
+        className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#14315B]/45 blur-3xl"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-10 right-12 h-72 w-72 rounded-full bg-[#D6B56D]/[0.05] blur-3xl"
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6 lg:px-10 space-y-16">
         {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          viewport={CINEMATIC_VIEWPORT}
+          transition={{ duration: 0.75, ease: CINEMATIC_EASE }}
           className="max-w-3xl space-y-4"
         >
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-1.5 font-heading text-[11px] font-bold uppercase tracking-[0.18em] text-[#8656DB] shadow-sm">
-            <span className="h-2 w-2 rounded-full bg-[#B9F326]" />
-            Technical Toolkit
-          </span>
-          <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#11111D]">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl tracking-[0.14em] text-white">
             {skillsData.heading}
           </h2>
-          <p className="font-body text-base sm:text-lg leading-relaxed text-[#77798A]">
+          <p className="text-base sm:text-lg leading-relaxed text-[#F5F0E6]/85">
             {skillsData.subtitle}
           </p>
         </motion.div>
 
-        {/* 01 — CURRENT SKILLS */}
+        {/* 01 — CURRENT SKILLS IN FROSTED GLASSMORPHISM COLUMNS */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8656DB]/20 pb-3">
-            <h3 className="font-heading text-sm sm:text-base font-bold tracking-[0.14em] text-[#4350EA]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#283B53] pb-3">
+            <h3 className="font-display text-sm sm:text-base tracking-[0.22em] text-[#D6B56D]">
               01 — CURRENT SKILLS
             </h3>
-            <span className="font-body text-xs font-semibold tracking-wider text-[#77798A] uppercase">
+            <span className="text-xs tracking-[0.16em] text-[#8FA8C8] uppercase">
               Hands-on foundation &amp; daily tools
             </span>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {skillsData.currentSkills.map((skill, idx) => (
-              <SkillCard key={skill.id} skill={skill} index={idx} />
-            ))}
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+            {SKILL_CATEGORIES.map((category, colIdx) => {
+              const items = category.ids
+                .map((id) => skillById.get(id))
+                .filter(Boolean);
+
+              return (
+                <motion.div
+                  key={category.title}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={CINEMATIC_VIEWPORT}
+                  transition={{
+                    duration: 0.7,
+                    delay: colIdx * 0.1,
+                    ease: CINEMATIC_EASE,
+                  }}
+                  className="glass-frosted-skill flex flex-col justify-between rounded-2xl p-6 transition-all duration-300"
+                >
+                  <div className="space-y-5">
+                    <div className="border-b border-white/[0.12] pb-3.5">
+                      <h4 className="font-display text-xs sm:text-sm tracking-[0.18em] text-[#D6B56D] uppercase">
+                        {category.title}
+                      </h4>
+                      <p className="mt-1 text-xs text-[#F5F0E6]/75">
+                        {category.subtitle}
+                      </p>
+                    </div>
+
+                    <div className="space-y-3">
+                      {items.map((skill, idx) => (
+                        <SkillCard
+                          key={skill.id}
+                          skill={skill}
+                          index={colIdx * 3 + idx}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
 
         {/* 02 — CURRENTLY EXPLORING */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8656DB]/20 pb-3">
-            <h3 className="font-heading text-sm sm:text-base font-bold tracking-[0.14em] text-[#4350EA]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#283B53] pb-3">
+            <h3 className="font-display text-sm sm:text-base tracking-[0.22em] text-[#D6B56D]">
               02 — CURRENTLY EXPLORING
             </h3>
-            <span className="font-body text-xs font-semibold tracking-wider text-[#77798A] uppercase">
+            <span className="text-xs tracking-[0.16em] text-[#8FA8C8] uppercase">
               Active curiosity &amp; study domains
             </span>
           </div>
@@ -67,23 +128,27 @@ export default function Skills() {
             {skillsData.currentlyExploring.map((topic, idx) => (
               <motion.div
                 key={topic.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
-                whileHover={{ y: -4 }}
-                className="group rounded-2xl border border-white/95 bg-gradient-to-br from-white/85 to-[#F0ECFF]/95 p-5 shadow-lavender-card backdrop-blur-md transition-all duration-300 hover:border-[#8656DB]/40 hover:shadow-lavender-float"
+                viewport={CINEMATIC_VIEWPORT}
+                transition={{
+                  duration: 0.6,
+                  delay: idx * 0.05,
+                  ease: CINEMATIC_EASE,
+                }}
+                whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+                className="glass-frosted-skill group rounded-2xl p-5 transition-all duration-300"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-heading text-[10px] font-bold tracking-[0.18em] text-[#8656DB]">
+                  <span className="text-[11px] font-medium tracking-[0.2em] text-[#D6B56D]">
                     EXPLORING
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-[#B9F326] ring-4 ring-[#B9F326]/20 transition-transform group-hover:scale-125" />
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#D6B56D]/80 transition-transform duration-300 group-hover:scale-125" />
                 </div>
-                <h4 className="mt-3 font-body text-base font-bold text-[#11111D] transition-colors group-hover:text-[#4350EA]">
+                <h4 className="mt-2.5 text-base font-medium text-white transition-colors group-hover:text-[#FAF0CA]">
                   {topic.name}
                 </h4>
-                <p className="mt-1.5 font-body text-xs sm:text-sm leading-relaxed text-[#77798A]">
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#F5F0E6]/80">
                   {topic.summary}
                 </p>
               </motion.div>
@@ -93,26 +158,26 @@ export default function Skills() {
 
         {/* 03 — FUTURE LEARNING */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#8656DB]/20 pb-3">
-            <h3 className="font-heading text-sm sm:text-base font-bold tracking-[0.14em] text-[#4350EA]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#283B53] pb-3">
+            <h3 className="font-display text-sm sm:text-base tracking-[0.22em] text-[#D6B56D]">
               03 — FUTURE LEARNING
             </h3>
-            <span className="font-body text-xs font-semibold tracking-wider text-[#77798A] uppercase">
+            <span className="text-xs tracking-[0.16em] text-[#8FA8C8] uppercase">
               Planned roadmap ahead
             </span>
           </div>
 
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5 }}
+            viewport={CINEMATIC_VIEWPORT}
+            transition={{ duration: 0.65, ease: CINEMATIC_EASE }}
             className="flex flex-wrap gap-3"
           >
             {skillsData.futureLearning.map((item) => (
               <span
                 key={item}
-                className="rounded-full border border-white/95 bg-white/80 px-5 py-2.5 font-body text-xs sm:text-sm font-semibold text-[#11111D] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8656DB]/45 hover:text-[#4350EA]"
+                className="rounded-full border border-white/[0.16] bg-white/[0.08] px-4 py-2 text-xs sm:text-sm font-medium tracking-wide text-white backdrop-blur-md transition-all duration-200 hover:border-[#D6B56D]/60 hover:bg-white/[0.12] hover:text-[#FAF0CA] hover:shadow-gold-subtle"
               >
                 {item}
               </span>
@@ -122,13 +187,13 @@ export default function Skills() {
 
         {/* Footer Motto */}
         <motion.div
-          initial={{ opacity: 0 }}
+          initial={shouldReduceMotion ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.6 }}
-          className="border-t border-[#8656DB]/15 pt-8 text-center"
+          viewport={CINEMATIC_VIEWPORT}
+          transition={{ duration: 0.7, ease: CINEMATIC_EASE }}
+          className="border-t border-[#283B53]/70 pt-8 text-center"
         >
-          <p className="font-heading text-xs sm:text-sm font-bold tracking-[0.26em] bg-gradient-to-r from-[#8656DB] to-[#4350EA] bg-clip-text text-transparent">
+          <p className="font-display text-xs sm:text-sm tracking-[0.34em] text-[#D6B56D]">
             {skillsData.footerMotto}
           </p>
         </motion.div>

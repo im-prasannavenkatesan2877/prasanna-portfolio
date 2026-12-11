@@ -1,23 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from 'framer-motion';
-import {
-  ArrowDown,
-  ArrowUpRight,
-  Cpu,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
-} from 'lucide-react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { ArrowDown, Github, Linkedin, Mail } from 'lucide-react';
 import { profileData } from '../data/profile';
+import { CINEMATIC_EASE, cinematicMaskLine } from '../utils/motion';
 
 /**
- * Smooth typing/deleting role rotator styled for Lavender 3D Futurism.
+ * Smooth typing/deleting role rotator styled for Dark Navy + Champagne Gold.
  */
 function RoleTypewriter({ roles }) {
   const shouldReduceMotion = useReducedMotion();
@@ -54,17 +42,14 @@ function RoleTypewriter({ roles }) {
   }, [displayed, isDeleting, roleIndex, roles, shouldReduceMotion]);
 
   return (
-    <div
-      className="inline-flex items-center gap-2.5 rounded-full border border-[#8656DB]/20 bg-white/80 px-4 py-2 shadow-sm backdrop-blur-md"
-      aria-live="polite"
-    >
-      <span className="h-2.5 w-2.5 rounded-full bg-[#B9F326] ring-4 ring-[#B9F326]/25" aria-hidden="true" />
-      <p className="font-body text-sm sm:text-base font-semibold text-[#11111D]">
+    <div className="flex items-center gap-3 min-h-[2rem]" aria-live="polite">
+      <span className="h-[1px] w-7 bg-[#D6B56D]" aria-hidden="true" />
+      <p className="text-base sm:text-lg font-medium tracking-wide text-[#C4D0DE]">
         <span>{displayed}</span>
         {!shouldReduceMotion && (
           <span
             aria-hidden="true"
-            className="ml-1 inline-block h-4 w-[2px] align-middle bg-[#4350EA] animate-pulse"
+            className="ml-1 inline-block h-5 w-[2px] align-middle bg-[#D6B56D] animate-pulse"
           />
         )}
       </p>
@@ -73,28 +58,28 @@ function RoleTypewriter({ roles }) {
 }
 
 /**
- * Subtle 3D floating geometric elements and soft glass shapes for the Hero.
+ * Subtle geometric depth accents exclusive to the Hero background.
  */
-function HeroFloatingElements() {
+function HeroFloatingGeometry() {
   const shouldReduceMotion = useReducedMotion();
   if (shouldReduceMotion) return null;
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       <motion.div
-        animate={{ y: [0, -14, 0], rotate: [8, 16, 8] }}
-        transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="hidden lg:block absolute top-28 left-[44%] h-20 w-20 rounded-3xl border border-white/80 bg-gradient-to-br from-[#A45BF0]/25 to-[#4350EA]/15 backdrop-blur-md shadow-lavender-card"
+        animate={{ y: [0, -12, 0], rotate: [0, 6, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden lg:block absolute top-28 left-[43%] h-24 w-24 rounded-2xl border border-[#D6B56D]/20 bg-[#14315B]/20 backdrop-blur-[2px]"
       />
       <motion.div
-        animate={{ y: [0, 12, 0], scale: [1, 1.05, 1] }}
-        transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        className="hidden md:block absolute bottom-24 left-[7%] h-12 w-12 rounded-2xl border border-[#8656DB]/25 bg-white/60 backdrop-blur-sm shadow-sm rotate-12"
+        animate={{ y: [0, 10, 0], rotate: [12, 20, 12] }}
+        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden md:block absolute bottom-28 left-[6%] h-12 w-12 rounded-lg border border-[#8FA8C8]/20 bg-[#10243D]/30"
       />
       <motion.div
-        animate={{ y: [0, -10, 0] }}
-        transition={{ duration: 7.5, repeat: Infinity, ease: 'easeInOut' }}
-        className="hidden lg:block absolute top-36 right-14 h-4 w-4 rounded-full bg-[#B9F326] shadow-[0_0_16px_rgba(185,243,38,0.75)]"
+        animate={{ y: [0, -8, 0], opacity: [0.25, 0.55, 0.25] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
+        className="hidden lg:block absolute bottom-36 left-[46%] h-3.5 w-3.5 rotate-45 border border-[#D6B56D]/55"
       />
     </div>
   );
@@ -109,12 +94,13 @@ export default function Home() {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const panelParallaxY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 48]);
+  const bgParallaxY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 70]);
+  const portraitParallaxY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 36]);
 
-  const scrollToSection = (id) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const scrollToAbout = () => {
+    const aboutEl = document.getElementById('about');
+    if (aboutEl) {
+      aboutEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -122,242 +108,225 @@ export default function Home() {
     <section
       ref={heroRef}
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#EAE5FA] via-[#F0ECFF] to-[#EAE5FA] pt-24 pb-16 lg:pt-28 lg:pb-20 flex items-center"
+      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-br from-[#040B16] via-[#071426] to-[#0E2444]"
     >
-      {/* Square grid backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-lavender-grid opacity-90"
-      />
+      {/* Subtle moving film grain */}
+      {!shouldReduceMotion && (
+        <div
+          aria-hidden="true"
+          className="cinematic-grain pointer-events-none absolute inset-0 z-[2]"
+        />
+      )}
 
-      {/* Soft ambient purple/blue orbs */}
-      <div
+      {/* Multi-layer parallax architectural grid + royal blue / champagne ambient lighting */}
+      <motion.div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#A45BF0]/20 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#4350EA]/12 blur-3xl"
-      />
+        style={{ y: bgParallaxY }}
+        className="pointer-events-none absolute inset-0"
+      >
+        <div className="absolute inset-0 bg-architectural-grid opacity-30" />
+        <div className="absolute -top-28 -left-24 h-96 w-96 rounded-full bg-[#14315B]/35 blur-3xl" />
+        <div className="absolute bottom-8 right-1/4 h-80 w-80 rounded-full bg-[#D6B56D]/[0.06] blur-3xl" />
+      </motion.div>
 
-      <HeroFloatingElements />
+      <HeroFloatingGeometry />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* LEFT COLUMN — STRICT ORDER: 1. NAME -> 2. QUOTE -> 3. INTRODUCTION & ACTIONS */}
-          <div className="lg:col-span-6 space-y-7">
-            {/* 1. PRASANNA VENKATESAN (Visually dominant, first element) */}
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <h1 className="font-heading font-extrabold uppercase text-[clamp(2.3rem,5vw,4.35rem)] leading-[1.03] tracking-[-0.025em] text-[#11111D]">
-                <span className="block">{brand.firstName}</span>
-                <span className="block bg-gradient-to-r from-[#11111D] via-[#4350EA] to-[#8656DB] bg-clip-text text-transparent">
-                  {brand.lastName}
+      <div className="relative z-10 mx-auto grid min-h-screen max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-24 pb-16 lg:grid-cols-12 lg:gap-10 lg:px-10 lg:pt-28 lg:pb-20">
+        {/* LEFT COLUMN — STRICT IDENTITY PRESERVATION */}
+        <div className="lg:col-span-6 flex flex-col justify-between space-y-8">
+          {/* Top-left Krishna Logo — preserved uncropped and unstretched */}
+          <motion.div
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: CINEMATIC_EASE }}
+          >
+            <div className="inline-block w-24 sm:w-28 overflow-hidden rounded-lg border border-[#283B53]/85 bg-[#040B16] p-1 shadow-gold-subtle">
+              <img
+                src={brand.logoPath}
+                alt={brand.logoAlt}
+                className="block w-full h-auto object-contain"
+              />
+            </div>
+          </motion.div>
+
+          {/* Main Introduction & Quote */}
+          <div className="space-y-6">
+            <div className="space-y-3">
+              <div className="overflow-hidden">
+                <motion.p
+                  initial={shouldReduceMotion ? false : { y: '100%', opacity: 0 }}
+                  animate={{ y: '0%', opacity: 1 }}
+                  transition={{ duration: 0.7, delay: 0.24, ease: CINEMATIC_EASE }}
+                  className="text-xs sm:text-sm font-medium uppercase tracking-[0.34em] text-[#D6B56D]"
+                >
+                  {brand.greeting}
+                </motion.p>
+              </div>
+
+              {/* Line-by-line masked reveal for PRASANNA VENKATESAN */}
+              <h1 className="font-display text-[clamp(2rem,4.4vw,3.85rem)] leading-[1.12] tracking-[0.14em] text-white">
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block"
+                    {...(shouldReduceMotion ? {} : cinematicMaskLine(0.32))}
+                  >
+                    {brand.firstName}
+                  </motion.span>
+                </span>
+                <span className="block overflow-hidden">
+                  <motion.span
+                    className="block text-[#F5F0E6]"
+                    {...(shouldReduceMotion ? {} : cinematicMaskLine(0.44))}
+                  >
+                    {brand.lastName}
+                  </motion.span>
                 </span>
               </h1>
-            </motion.div>
+            </div>
 
-            {/* 2. OPENING QUOTE DIRECTLY UNDERNEATH NAME (Original wording preserved, typography redesigned) */}
-            <motion.blockquote
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-xl rounded-2xl border border-white/90 bg-white/75 p-5 shadow-lavender-card backdrop-blur-md"
-            >
-              <div className="border-l-[3px] border-[#8656DB] pl-4">
-                <p className="font-body text-lg sm:text-xl font-semibold italic leading-snug text-[#11111D]">
-                  &ldquo;{quote.text}&rdquo;
-                </p>
-                <footer className="mt-2 font-heading text-[11px] font-bold tracking-[0.18em] text-[#4350EA]">
-                  {quote.reference}
-                </footer>
-              </div>
-            </motion.blockquote>
-
-            {/* 3. INTRODUCTION & REMAINING HERO CONTENT */}
             <motion.div
-              initial={{ opacity: 0, y: 18 }}
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-5"
+              transition={{ duration: 0.75, delay: 0.56, ease: CINEMATIC_EASE }}
             >
               <RoleTypewriter roles={typingRoles} />
+            </motion.div>
 
-              <p className="max-w-xl font-body text-base sm:text-lg leading-relaxed text-[#77798A]">
-                Second-year Computer Science Engineering student strengthening foundations in
-                Software Engineering, Data Structures &amp; Algorithms, and Artificial Intelligence
-                while building purposeful projects.
+            {/* Bhagavad Gita Quote directly beneath name/role */}
+            <motion.blockquote
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.66, ease: CINEMATIC_EASE }}
+              className="max-w-lg border-l-2 border-[#D6B56D]/75 pl-5 py-1"
+            >
+              <p className="font-script text-2xl sm:text-[1.75rem] leading-snug text-[#F5F0E6]">
+                &ldquo;{quote.text}&rdquo;
               </p>
+              <footer className="mt-2 font-sans text-[11px] font-medium tracking-[0.28em] text-[#D6B56D]">
+                {quote.reference}
+              </footer>
+            </motion.blockquote>
 
-              {/* Rounded Gradient CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('projects')}
-                  className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#8656DB] via-[#A45BF0] to-[#4350EA] px-7 py-3.5 font-body text-sm font-semibold text-white shadow-violet-glow transition-all duration-300 hover:scale-[1.03] hover:shadow-lavender-float"
-                >
-                  <span>Explore Projects</span>
-                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
+            {/* Intro Summary */}
+            <motion.p
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.74, ease: CINEMATIC_EASE }}
+              className="max-w-xl text-sm sm:text-base leading-relaxed text-[#C4D0DE]"
+            >
+              Second-year Computer Science Engineering student strengthening foundations in
+              Software Engineering, Data Structures &amp; Algorithms, and Artificial Intelligence
+              while building purposeful projects.
+            </motion.p>
 
-                <button
-                  type="button"
-                  onClick={() => scrollToSection('contact')}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#8656DB]/25 bg-white/85 px-7 py-3.5 font-body text-sm font-semibold text-[#11111D] shadow-sm transition-all duration-300 hover:border-[#4350EA] hover:bg-white hover:text-[#4350EA] hover:scale-[1.02]"
-                >
-                  <span>Let&apos;s Connect</span>
-                </button>
-              </div>
+            {/* Social Links */}
+            <motion.div
+              initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.82, ease: CINEMATIC_EASE }}
+              className="flex flex-wrap items-center gap-3 pt-1"
+            >
+              <a
+                href={contact.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#283B53] bg-[#13243A]/75 px-4 py-2.5 text-xs font-medium tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md transition-all duration-300 hover:border-[#D6B56D] hover:text-[#D6B56D] hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+              >
+                <Linkedin className="h-4 w-4 text-[#D6B56D] transition-transform duration-300 group-hover:scale-110" />
+                <span>LINKEDIN</span>
+              </a>
 
-              {/* Social Links */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                <a
-                  href={contact.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="LinkedIn profile"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-2 font-body text-xs font-semibold text-[#11111D] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#4350EA]/40 hover:text-[#4350EA]"
-                >
-                  <Linkedin className="h-3.5 w-3.5 text-[#4350EA]" />
-                  <span>LinkedIn</span>
-                </a>
+              <a
+                href={contact.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#283B53] bg-[#13243A]/75 px-4 py-2.5 text-xs font-medium tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md transition-all duration-300 hover:border-[#D6B56D] hover:text-[#D6B56D] hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+              >
+                <Github className="h-4 w-4 text-[#D6B56D] transition-transform duration-300 group-hover:scale-110" />
+                <span>GITHUB</span>
+              </a>
 
-                <a
-                  href={contact.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="GitHub profile"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-2 font-body text-xs font-semibold text-[#11111D] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8656DB]/40 hover:text-[#8656DB]"
-                >
-                  <Github className="h-3.5 w-3.5 text-[#8656DB]" />
-                  <span>GitHub</span>
-                </a>
-
-                <a
-                  href={`mailto:${contact.email}`}
-                  aria-label="Send email to Prasanna Venkatesan"
-                  className="group inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/80 px-4 py-2 font-body text-xs font-semibold text-[#11111D] shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#8656DB]/40 hover:text-[#4350EA]"
-                >
-                  <Mail className="h-3.5 w-3.5 text-[#4350EA]" />
-                  <span>Email</span>
-                </a>
-              </div>
+              <a
+                href={`mailto:${contact.email}`}
+                aria-label="Send email to Prasanna Venkatesan"
+                className="group inline-flex items-center gap-2.5 rounded-full border border-[#D6B56D]/45 bg-[#D6B56D]/10 px-4 py-2.5 text-xs font-medium tracking-[0.16em] text-[#F5F0E6] backdrop-blur-md transition-all duration-300 hover:border-[#D6B56D] hover:bg-[#D6B56D]/20 hover:text-[#D6B56D] hover:shadow-gold-subtle focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
+              >
+                <Mail className="h-4 w-4 text-[#D6B56D] transition-transform duration-300 group-hover:scale-110" />
+                <span>EMAIL</span>
+              </a>
             </motion.div>
           </div>
 
-          {/* RIGHT COLUMN — PORTRAIT OVER DIAGONAL PURPLE GEOMETRIC PANEL + FLOATING CARDS */}
-          <div className="relative lg:col-span-6 flex items-center justify-center py-6 lg:py-0">
-            <div className="relative w-full max-w-[490px]">
-              {/* Large Diagonal Purple Geometric Panel behind Portrait */}
-              <motion.div
-                aria-hidden="true"
-                style={{ y: panelParallaxY }}
-                initial={{ opacity: 0, scale: 0.92, rotate: -10 }}
-                animate={{ opacity: 1, scale: 1, rotate: -6 }}
-                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute -inset-4 sm:-inset-6 rounded-[2.75rem] bg-gradient-to-br from-[#8656DB] via-[#A45BF0] to-[#4350EA] shadow-lavender-float"
-              />
-
-              {/* Secondary offset translucent geometric layer */}
-              <div
-                aria-hidden="true"
-                className="absolute -inset-2 sm:-inset-3 rotate-3 rounded-[2.5rem] border border-white/55 bg-white/20 backdrop-blur-sm"
-              />
-
-              {/* Portrait Container */}
-              <motion.div
-                initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                className="relative overflow-hidden rounded-[2.25rem] border-4 border-white/90 bg-[#11111D] shadow-lavender-float"
-              >
-                <img
-                  src={brand.heroPhotoPath}
-                  alt={brand.heroPhotoAlt}
-                  className="aspect-[4/4.7] w-full object-cover object-top"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#11111D]/55 via-[#11111D]/15 to-transparent"
-                />
-              </motion.div>
-
-              {/* Floating Info Card 1 — Education */}
-              <motion.div
-                initial={{ opacity: 0, x: -20 }}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                  y: shouldReduceMotion ? 0 : [0, -6, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.6, delay: 0.38 },
-                  x: { duration: 0.6, delay: 0.38 },
-                  y: { duration: 5.5, repeat: Infinity, ease: 'easeInOut' },
-                }}
-                className="hidden sm:flex items-center gap-3 absolute -left-8 top-10 rounded-2xl border border-white/95 bg-white/90 px-4 py-3 shadow-lavender-float backdrop-blur-xl"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F0ECFF] text-[#4350EA]">
-                  <GraduationCap className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="font-heading text-[10px] font-bold uppercase tracking-wider text-[#77798A]">
-                    Degree
-                  </p>
-                  <p className="font-body text-xs font-bold text-[#11111D]">
-                    B.E. CSE · 2nd Year
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Floating Info Card 2 — Focus */}
-              <motion.div
-                initial={{ opacity: 0, x: 20 }}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                  y: shouldReduceMotion ? 0 : [0, 6, 0],
-                }}
-                transition={{
-                  opacity: { duration: 0.6, delay: 0.48 },
-                  x: { duration: 0.6, delay: 0.48 },
-                  y: { duration: 6.2, repeat: Infinity, ease: 'easeInOut' },
-                }}
-                className="hidden sm:flex items-center gap-3 absolute -right-6 bottom-10 rounded-2xl border border-white/95 bg-white/90 px-4 py-3 shadow-lavender-float backdrop-blur-xl"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#8656DB] to-[#4350EA] text-white">
-                  <Cpu className="h-5 w-5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-full bg-[#B9F326]" />
-                    <p className="font-heading text-[10px] font-bold uppercase tracking-wider text-[#77798A]">
-                      Focus
-                    </p>
-                  </div>
-                  <p className="font-body text-xs font-bold text-[#11111D]">
-                    SWE &amp; AI/ML
-                  </p>
-                </div>
-              </motion.div>
-            </div>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={scrollToAbout}
+              className="group inline-flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.26em] text-[#8FA8C8] transition-colors hover:text-[#D6B56D] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D] rounded-md px-1 py-1"
+            >
+              <span>Scroll to explore</span>
+              <ArrowDown className="h-3.5 w-3.5 text-[#D6B56D] transition-transform duration-300 group-hover:translate-y-1" />
+            </button>
           </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="mt-10 flex justify-center lg:justify-start">
-          <button
-            type="button"
-            onClick={() => scrollToSection('about')}
-            className="group inline-flex items-center gap-2.5 rounded-full border border-[#8656DB]/20 bg-white/75 px-4 py-2 font-body text-xs font-semibold text-[#77798A] shadow-sm transition-colors hover:border-[#4350EA]/40 hover:text-[#4350EA]"
+        {/* RIGHT COLUMN — HERO PHOTOGRAPH WITH KEN BURNS & CINEMATIC LIGHTING */}
+        {/* Shared portrait file (/images/Prasanna.jpeg) configured in src/data/profile.js */}
+        <div className="relative lg:col-span-6 flex items-center justify-center">
+          <motion.div
+            style={{ y: portraitParallaxY }}
+            initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.97, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.95, delay: 0.3, ease: CINEMATIC_EASE }}
+            className="relative w-full max-w-[420px] sm:max-w-[450px]"
           >
-            <span>Scroll to explore</span>
-            <ArrowDown className="h-3.5 w-3.5 text-[#8656DB] transition-transform duration-300 group-hover:translate-y-0.5" />
-          </button>
+            {/* Subtle warm golden halo behind portrait */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#D6B56D]/15 via-[#14315B]/30 to-transparent blur-2xl"
+            />
+
+            {/* Offset architectural champagne-gold frame accents */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-3 -right-3 h-24 w-24 rounded-tr-2xl border-t border-r border-[#D6B56D]/60"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3 -left-3 h-24 w-24 rounded-bl-2xl border-b border-l border-[#D6B56D]/60"
+            />
+
+            <div className="relative overflow-hidden rounded-2xl border border-[#283B53] bg-[#040B16] shadow-card-luxury">
+              <img
+                src={brand.heroPhotoPath}
+                alt={brand.heroPhotoAlt}
+                className={`${brand.heroPhotoAspect} w-full object-cover ${brand.heroPhotoPosition} ${
+                  shouldReduceMotion ? '' : 'ken-burns-slow'
+                }`}
+              />
+
+              {/* Subtle cinematic vignettes & golden rim blend */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071426]/70 via-transparent to-[#071426]/20"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#D6B56D]/20 rounded-2xl"
+              />
+            </div>
+          </motion.div>
         </div>
+      </div>
+
+      {/* Subtle bottom scroll hairline on large screens */}
+      <div className="pointer-events-none hidden lg:flex absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex-col items-center">
+        <motion.div
+          animate={shouldReduceMotion ? undefined : { y: [0, 6, 0] }}
+          transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+          className="h-8 w-[1px] bg-gradient-to-b from-[#D6B56D] to-transparent"
+        />
       </div>
     </section>
   );

@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { CINEMATIC_EASE } from '../utils/motion';
 
+/**
+ * Audio source configuration.
+ * Currently uses the preserved repository file `/audio/lavender-ambient.wav`
+ * (an ambient harmonic pad). To switch to a calm flute recording, place a
+ * royalty-free `.mp3` or `.wav` flute track in `public/audio/` and update
+ * AUDIO_SRC below.
+ */
 const AUDIO_SRC = '/audio/lavender-ambient.wav';
 const DEFAULT_VOLUME = 0.12; // 12% default calm volume
 const VOLUME_STORAGE_KEY = 'pv_ambient_volume';
@@ -36,8 +44,8 @@ function SoundWaveBars({ isPlaying }) {
           }
           className={`w-[2.5px] h-full origin-bottom rounded-full transition-colors duration-300 ${
             isPlaying
-              ? 'bg-gradient-to-t from-[#8656DB] to-[#4350EA]'
-              : 'bg-[#77798A]/45'
+              ? 'bg-gradient-to-t from-[#D6B56D] to-[#FAF0CA]'
+              : 'bg-[#8FA8C8]/45'
           }`}
         />
       ))}
@@ -46,10 +54,11 @@ function SoundWaveBars({ isPlaying }) {
 }
 
 /**
- * Floating calm ambient instrumental music controller.
+ * Floating calm ambient music controller styled for Dark Navy + Champagne Gold.
  * OFF by default, never autoplays, positioned cleanly beside MIMI in bottom-right corner.
  */
 export default function AmbientMusicPlayer() {
+  const shouldReduceMotion = useReducedMotion();
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [volumeOpen, setVolumeOpen] = useState(false);
@@ -109,7 +118,7 @@ export default function AmbientMusicPlayer() {
   };
 
   return (
-    <div className="fixed bottom-5 right-[150px] sm:bottom-7 sm:right-[172px] z-40 flex flex-col items-end">
+    <div className="fixed bottom-5 right-[158px] sm:bottom-7 sm:right-[172px] z-40 flex flex-col items-end">
       {/* Hidden audio element — NEVER autoplays */}
       <audio
         ref={audioRef}
@@ -124,17 +133,17 @@ export default function AmbientMusicPlayer() {
       <AnimatePresence>
         {volumeOpen && (
           <motion.div
-            initial={{ opacity: 0, y: 8, scale: 0.96 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.96 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="mb-3 flex items-center gap-3 rounded-2xl border border-white/95 bg-white/92 px-3.5 py-2.5 shadow-lavender-float backdrop-blur-xl"
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: CINEMATIC_EASE }}
+            className="mb-3 flex items-center gap-3 rounded-2xl border border-[#D6B56D]/45 bg-[#0A192F]/95 px-3.5 py-2.5 shadow-card-luxury backdrop-blur-xl"
           >
             <button
               type="button"
               onClick={() => setVolume((v) => (v === 0 ? DEFAULT_VOLUME : 0))}
               aria-label={volume === 0 ? 'Unmute ambient music' : 'Mute ambient music'}
-              className="text-[#4350EA] transition-colors hover:text-[#8656DB]"
+              className="text-[#D6B56D] transition-colors hover:text-[#FAF0CA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D] rounded"
             >
               {volume === 0 ? (
                 <VolumeX className="h-4 w-4" />
@@ -151,10 +160,10 @@ export default function AmbientMusicPlayer() {
               value={volume}
               onChange={handleVolumeChange}
               aria-label="Ambient music volume"
-              className="h-1.5 w-24 cursor-pointer accent-[#8656DB]"
+              className="h-1.5 w-24 cursor-pointer accent-[#D6B56D]"
             />
 
-            <span className="w-8 text-right font-body text-[11px] font-bold text-[#11111D]">
+            <span className="w-8 text-right text-[11px] font-semibold text-[#F5F0E6]">
               {Math.round(volume * 100)}%
             </span>
           </motion.div>
@@ -168,7 +177,7 @@ export default function AmbientMusicPlayer() {
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            className="mb-2 max-w-[200px] rounded-xl border border-[#8656DB]/25 bg-white/95 px-3 py-1.5 font-body text-[11px] font-medium text-[#11111D] shadow-sm"
+            className="mb-2 max-w-[210px] rounded-xl border border-[#D6B56D]/45 bg-[#0A192F]/95 px-3 py-1.5 text-[11px] font-medium text-[#F5F0E6] shadow-card-luxury"
           >
             {playbackError}
           </motion.p>
@@ -176,13 +185,13 @@ export default function AmbientMusicPlayer() {
       </AnimatePresence>
 
       {/* Floating Minimal Music Pill */}
-      <div className="flex items-center gap-2 rounded-full border border-white/95 bg-white/90 p-1.5 pr-3 shadow-lavender-float backdrop-blur-xl transition-all duration-300 hover:border-[#8656DB]/45">
+      <div className="flex items-center gap-2 rounded-full border border-[#D6B56D]/55 bg-[#13243A]/92 p-1.5 pr-3 shadow-[0_14px_36px_rgba(3,9,19,0.7)] backdrop-blur-xl transition-all duration-300 hover:border-[#D6B56D] hover:shadow-gold-subtle">
         <button
           type="button"
           onClick={togglePlayback}
           aria-pressed={isPlaying}
           aria-label={isPlaying ? 'Pause ambient music' : 'Play calm ambient music'}
-          className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#8656DB] via-[#A45BF0] to-[#4350EA] text-white shadow-sm transition-transform duration-200 hover:scale-105 active:scale-95"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-[#D6B56D]/70 bg-[#D6B56D]/20 text-[#FAF0CA] shadow-sm transition-all duration-200 hover:scale-105 hover:bg-[#D6B56D] hover:text-[#071426] active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
         >
           {isPlaying ? (
             <Pause className="h-3.5 w-3.5 fill-current" />
@@ -192,10 +201,10 @@ export default function AmbientMusicPlayer() {
         </button>
 
         <div className="hidden md:flex flex-col pr-1">
-          <span className="font-heading text-[10px] font-bold tracking-[0.12em] text-[#11111D]">
+          <span className="font-display text-[9px] tracking-[0.16em] text-[#F5F0E6]">
             AMBIENT
           </span>
-          <span className="font-body text-[10px] font-semibold text-[#77798A]">
+          <span className="text-[10px] font-medium text-[#8FA8C8]">
             {isPlaying ? 'Playing' : 'Paused'}
           </span>
         </div>
@@ -207,7 +216,7 @@ export default function AmbientMusicPlayer() {
           onClick={() => setVolumeOpen((prev) => !prev)}
           aria-expanded={volumeOpen}
           aria-label="Adjust ambient music volume"
-          className="ml-0.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#F0ECFF] text-[#4350EA] transition-colors hover:bg-[#8656DB] hover:text-white"
+          className="ml-0.5 flex h-7 w-7 items-center justify-center rounded-full border border-[#283B53] bg-[#071426]/80 text-[#D6B56D] transition-colors hover:border-[#D6B56D] hover:bg-[#D6B56D] hover:text-[#071426] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
         >
           {volume === 0 ? (
             <VolumeX className="h-3.5 w-3.5" />

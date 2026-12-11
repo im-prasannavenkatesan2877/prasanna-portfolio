@@ -1,15 +1,19 @@
 import { useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { CINEMATIC_EASE } from '../utils/motion';
 
 /**
- * Minimal Lavender 3D Futurism preloader with PV monogram and violet-blue progress bar.
+ * Cinematic letterbox opening:
+ * Starts with dark cinema bars framing the viewport, then smoothly parts them
+ * away from the centre using weighted deceleration to reveal the Hero section
+ * without unnecessary loading delays.
  */
 export default function Preloader({ isVisible, onComplete }) {
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
     if (!isVisible) return;
-    const duration = shouldReduceMotion ? 220 : 950;
+    const duration = shouldReduceMotion ? 160 : 820;
     const timer = setTimeout(() => {
       onComplete();
     }, duration);
@@ -21,40 +25,44 @@ export default function Preloader({ isVisible, onComplete }) {
       {isVisible && (
         <motion.div
           role="status"
-          aria-label="Loading portfolio"
+          aria-label="Opening portfolio"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#EAE5FA] px-6"
+          exit={{ opacity: 0, transition: { duration: 0.25, ease: 'easeOut' } }}
+          className="pointer-events-none fixed inset-0 z-[100] overflow-hidden"
         >
+          {/* Top cinematic letterbox shutter */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.94 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, ease: 'easeOut' }}
-            className="flex flex-col items-center gap-6"
-          >
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#8656DB] via-[#A45BF0] to-[#4350EA] shadow-violet-glow">
-              <span className="font-heading text-xl font-extrabold tracking-tight text-white">
-                PV
-              </span>
-            </div>
+            initial={{ y: '0%' }}
+            animate={{ y: '-100%' }}
+            transition={{
+              duration: shouldReduceMotion ? 0.15 : 0.78,
+              delay: shouldReduceMotion ? 0 : 0.08,
+              ease: CINEMATIC_EASE,
+            }}
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#030812] border-b border-[#D6B56D]/35"
+          />
 
-            <div className="w-48 sm:w-56">
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/80 shadow-inner">
-                <motion.div
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0.2 : 0.85,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#8656DB] via-[#A45BF0] to-[#4350EA]"
-                />
-              </div>
-              <p className="mt-3 text-center font-heading text-[11px] font-bold tracking-[0.22em] text-[#11111D]/80">
-                PRASANNA VENKATESAN
-              </p>
-            </div>
-          </motion.div>
+          {/* Bottom cinematic letterbox shutter */}
+          <motion.div
+            initial={{ y: '0%' }}
+            animate={{ y: '100%' }}
+            transition={{
+              duration: shouldReduceMotion ? 0.15 : 0.78,
+              delay: shouldReduceMotion ? 0 : 0.08,
+              ease: CINEMATIC_EASE,
+            }}
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#030812] border-t border-[#D6B56D]/35"
+          />
+
+          {/* Subtle champagne-gold center horizon glint that fades as bars part */}
+          {!shouldReduceMotion && (
+            <motion.div
+              initial={{ opacity: 0.9, scaleX: 0.25 }}
+              animate={{ opacity: 0, scaleX: 1.05 }}
+              transition={{ duration: 0.65, ease: CINEMATIC_EASE }}
+              className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#D6B56D] to-transparent"
+            />
+          )}
         </motion.div>
       )}
     </AnimatePresence>

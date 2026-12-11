@@ -5,12 +5,14 @@ import { profileData } from '../data/profile';
 import { skillsData } from '../data/skills';
 import { projectsData } from '../data/projects';
 import { certificationsData } from '../data/certifications';
+import { CINEMATIC_EASE } from '../utils/motion';
 
-const QUICK_PROMPTS = ['About Prasanna', 'Projects', 'Skills', 'Contact'];
+const QUICK_PROMPTS = ['About Prasanna', 'Projects', 'Skills', 'Certifications', 'Resume'];
 
 /**
  * Fact-based predefined responder for MIMI.
- * Preserves existing grounded knowledge and adds accurate awareness of Resume & Certifications sections.
+ * Preserves MIMI's grounded personality and knowledge with accurate awareness
+ * of the four Certifications entries and My Resume PDF.
  */
 function buildMimiReply(rawQuery) {
   const q = rawQuery.toLowerCase().trim();
@@ -23,18 +25,28 @@ function buildMimiReply(rawQuery) {
   ) {
     return {
       text: profileData.documents.resumeUrl
-        ? 'You can view or download Prasanna’s resume in the Resume section!'
-        : "Beep-boop! Prasanna's final resume PDF isn't uploaded yet—the Resume section shows a placeholder until it's ready. In the meantime, you can explore his skills and projects or reach out via email or LinkedIn!",
-      action: { label: 'Go to Resume', sectionId: 'resume' },
+        ? `Meow! Prasanna's resume (${profileData.documents.resumeFileName}) is available right at the end of the Certifications section — you can preview it inline, open it in a new tab, or download the PDF!`
+        : "Beep-boop! Prasanna's resume PDF isn't uploaded yet—you can reach out via email or LinkedIn in the meantime!",
+      action: { label: 'Go to My Resume', sectionId: 'resume' },
     };
   }
 
-  if (q.includes('certif') || q.includes('badge') || q.includes('credential')) {
+  if (
+    q.includes('certif') ||
+    q.includes('badge') ||
+    q.includes('credential') ||
+    q.includes('nptel') ||
+    q.includes('poster') ||
+    q.includes('paper') ||
+    q.includes('panimalar') ||
+    q.includes('velammal') ||
+    q.includes('presentation')
+  ) {
+    const list = certificationsData
+      .map((c) => (c.institution ? `• ${c.title} (${c.institution})` : `• ${c.title} (${c.category})`))
+      .join('\n');
     return {
-      text:
-        certificationsData.length > 0
-          ? `Prasanna has ${certificationsData.length} verified certificate(s) listed in the Certifications section!`
-          : 'No certificates are listed yet! The Certifications section is ready and waiting for verified credentials as Prasanna completes them.',
+      text: `Prasanna has ${certificationsData.length} verified entries in the Certifications section:\n${list}`,
       action: { label: 'Go to Certifications', sectionId: 'certifications' },
     };
   }
@@ -148,12 +160,12 @@ function buildMimiReply(rawQuery) {
     q.includes('who are you')
   ) {
     return {
-      text: "Meow-llo! I'm MIMI, Prasanna's cheerful robotic cat companion! I can introduce Prasanna, walk you through his skills and projects (Medi Buddy, SkyGuard AI, MagnifAI), check Certifications or Resume status, or share his contact links.",
+      text: "Meow-llo! I'm MIMI, Prasanna's cheerful robotic cat companion! I can introduce Prasanna, walk you through his skills and projects (Medi Buddy, SkyGuard AI, MagnifAI), show his Certifications & Resume, or share his contact links.",
     };
   }
 
   return {
-    text: "Purr-fect question! I can share verified details about Prasanna's background, his skills & learning roadmap, his three projects (Medi Buddy, SkyGuard AI, MagnifAI), Certifications, Resume status, or his LinkedIn, GitHub, and Email. Try tapping one of the quick buttons below!",
+    text: "Purr-fect question! I can share verified details about Prasanna's background, his skills & learning roadmap, his three projects (Medi Buddy, SkyGuard AI, MagnifAI), Certifications, My Resume, or his LinkedIn, GitHub, and Email. Try tapping one of the quick buttons below!",
   };
 }
 
@@ -165,7 +177,7 @@ export default function MimiAssistant() {
     {
       id: 'welcome',
       sender: 'mimi',
-      text: "Meow-llo! I'm MIMI, Prasanna's portfolio companion. Ask me about his learning journey, projects, skills, or how to connect!",
+      text: "Meow-llo! I'm MIMI, Prasanna's portfolio companion. Ask me about his learning journey, projects, skills, certifications, or how to connect!",
     },
   ]);
 
@@ -214,28 +226,28 @@ export default function MimiAssistant() {
 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end sm:bottom-7 sm:right-7">
-      {/* Chat Window — Lavender 3D Futurism */}
+      {/* Chat Window — Dark Navy & Champagne Gold */}
       <AnimatePresence>
         {isOpen && (
           <motion.section
             aria-label="MIMI portfolio assistant chat"
-            initial={{ opacity: 0, y: 18, scale: 0.94 }}
+            initial={shouldReduceMotion ? false : { opacity: 0, y: 16, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.95 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="mb-4 flex h-[470px] max-h-[75vh] w-[calc(100vw-2.5rem)] max-w-[375px] flex-col overflow-hidden rounded-3xl border border-white/95 bg-white/92 shadow-lavender-float backdrop-blur-xl"
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 14, scale: 0.96 }}
+            transition={{ duration: 0.3, ease: CINEMATIC_EASE }}
+            className="mb-4 flex h-[470px] max-h-[75vh] w-[calc(100vw-2.5rem)] max-w-[375px] flex-col overflow-hidden rounded-2xl border border-[#D6B56D]/45 bg-[#0A192F]/95 shadow-[0_24px_60px_rgba(3,9,19,0.8)] backdrop-blur-xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-[#8656DB]/15 bg-gradient-to-r from-[#F0ECFF] to-white px-4 py-3.5">
+            <div className="flex items-center justify-between border-b border-[#283B53] bg-[#071426]/90 px-4 py-3.5">
               <div className="flex items-center gap-3">
                 <motion.div
                   animate={
                     shouldReduceMotion
                       ? undefined
-                      : { rotate: [0, -4, 4, 0] }
+                      : { rotate: [0, -3, 3, 0] }
                   }
-                  transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-[#8656DB]/50 bg-[#EAE5FA] shadow-sm"
+                  transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+                  className="relative h-10 w-10 overflow-hidden rounded-full border border-[#D6B56D]/60 bg-[#071426] shadow-gold-subtle"
                 >
                   <img
                     src="/images/mimi.png"
@@ -244,19 +256,19 @@ export default function MimiAssistant() {
                   />
                   <span
                     aria-hidden="true"
-                    className="mimi-blink-overlay pointer-events-none absolute inset-x-2 top-3 h-1.5 rounded-full bg-[#4350EA]/25"
+                    className="mimi-blink-overlay pointer-events-none absolute inset-x-2 top-3 h-1.5 rounded-full bg-[#071426]/35"
                   />
                 </motion.div>
 
                 <div>
                   <div className="flex items-center gap-1.5">
-                    <h3 className="font-heading text-xs font-extrabold tracking-[0.14em] text-[#11111D]">
+                    <h3 className="font-display text-xs tracking-[0.18em] text-[#F5F0E6]">
                       MIMI
                     </h3>
-                    <Sparkles className="h-3.5 w-3.5 text-[#8656DB]" />
+                    <Sparkles className="h-3.5 w-3.5 text-[#D6B56D]" />
                   </div>
-                  <p className="flex items-center gap-1.5 font-body text-[11px] font-medium text-[#77798A]">
-                    <span className="h-2 w-2 rounded-full bg-[#B9F326] ring-2 ring-[#B9F326]/30" />
+                  <p className="flex items-center gap-1.5 text-[11px] font-medium text-[#8FA8C8]">
+                    <span className="h-2 w-2 rounded-full bg-[#D6B56D]" />
                     <span>Online · Ready to help</span>
                   </p>
                 </div>
@@ -266,14 +278,14 @@ export default function MimiAssistant() {
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Close MIMI assistant"
-                className="rounded-full border border-[#8656DB]/15 bg-white p-1.5 text-[#77798A] transition-colors hover:border-[#8656DB]/40 hover:text-[#11111D]"
+                className="rounded-lg border border-[#283B53] bg-[#13243A]/85 p-1.5 text-[#C4D0DE] transition-colors hover:border-[#D6B56D]/60 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Messages */}
-            <div className="flex-1 overflow-y-auto bg-[#F0ECFF]/45 px-4 py-4 space-y-3">
+            <div className="flex-1 overflow-y-auto bg-[#071426]/55 px-4 py-4 space-y-3">
               {messages.map((msg) => {
                 const isUser = msg.sender === 'user';
                 return (
@@ -284,10 +296,10 @@ export default function MimiAssistant() {
                     }`}
                   >
                     <div
-                      className={`max-w-[86%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 font-body text-xs sm:text-[13px] leading-relaxed shadow-sm ${
+                      className={`max-w-[86%] whitespace-pre-line rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed shadow-sm ${
                         isUser
-                          ? 'rounded-br-sm bg-gradient-to-r from-[#8656DB] to-[#4350EA] text-white'
-                          : 'rounded-bl-sm border border-white bg-white text-[#11111D]'
+                          ? 'rounded-br-sm border border-[#D6B56D]/60 bg-[#D6B56D]/18 text-[#FAF0CA]'
+                          : 'rounded-bl-sm border border-[#283B53] bg-[#13243A]/90 text-[#F5F0E6]'
                       }`}
                     >
                       {msg.text}
@@ -304,7 +316,7 @@ export default function MimiAssistant() {
                                   ? 'noopener noreferrer'
                                   : undefined
                               }
-                              className="inline-flex items-center rounded-full border border-[#8656DB]/25 bg-[#F0ECFF] px-3 py-1 font-body text-[11px] font-semibold text-[#4350EA] transition-colors hover:bg-[#4350EA] hover:text-white"
+                              className="inline-flex items-center rounded-full border border-[#D6B56D]/50 bg-[#071426]/75 px-2.5 py-1 text-[11px] font-medium text-[#D6B56D] transition-colors hover:bg-[#D6B56D] hover:text-[#071426]"
                             >
                               {link.label}
                             </a>
@@ -316,10 +328,10 @@ export default function MimiAssistant() {
                         <button
                           type="button"
                           onClick={() => scrollToSection(msg.action.sectionId)}
-                          className="mt-2.5 inline-flex items-center gap-1.5 rounded-full border border-[#8656DB]/20 bg-[#EAE5FA]/70 px-3 py-1 font-body text-[11px] font-semibold text-[#4350EA] transition-colors hover:bg-[#8656DB] hover:text-white"
+                          className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#283B53] bg-[#071426]/80 px-2.5 py-1 text-[11px] font-medium text-[#F5F0E6] transition-colors hover:border-[#D6B56D] hover:text-[#D6B56D]"
                         >
                           <span>{msg.action.label}</span>
-                          <ArrowRight className="h-3 w-3" />
+                          <ArrowRight className="h-3 w-3 text-[#D6B56D]" />
                         </button>
                       )}
                     </div>
@@ -330,13 +342,13 @@ export default function MimiAssistant() {
             </div>
 
             {/* Quick Suggested Buttons */}
-            <div className="border-t border-[#8656DB]/10 bg-white/95 px-3.5 py-2.5 flex flex-wrap gap-1.5">
+            <div className="border-t border-[#283B53]/75 bg-[#071426]/75 px-3.5 py-2 flex flex-wrap gap-1.5">
               {QUICK_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
                   type="button"
                   onClick={() => handleSend(prompt)}
-                  className="rounded-full border border-[#8656DB]/20 bg-[#F0ECFF] px-3 py-1 font-body text-[11px] font-semibold text-[#4350EA] transition-colors hover:bg-[#8656DB] hover:text-white"
+                  className="rounded-full border border-[#283B53] bg-[#13243A]/80 px-2.5 py-1 text-[11px] font-medium text-[#C4D0DE] transition-colors hover:border-[#D6B56D]/60 hover:text-[#D6B56D]"
                 >
                   {prompt}
                 </button>
@@ -346,7 +358,7 @@ export default function MimiAssistant() {
             {/* Input Bar */}
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 border-t border-[#8656DB]/15 bg-white px-3 py-2.5"
+              className="flex items-center gap-2 border-t border-[#283B53] bg-[#071426]/95 px-3 py-2.5"
             >
               <input
                 type="text"
@@ -354,12 +366,12 @@ export default function MimiAssistant() {
                 onChange={(e) => setInput(e.target.value)}
                 placeholder="Ask MIMI anything..."
                 aria-label="Ask MIMI anything"
-                className="flex-1 bg-transparent px-2 py-1 font-body text-xs sm:text-sm text-[#11111D] placeholder-[#77798A] outline-none"
+                className="flex-1 bg-transparent px-2 py-1 text-xs sm:text-sm text-[#F5F0E6] placeholder-[#8FA8C8]/75 outline-none"
               />
               <button
                 type="submit"
                 aria-label="Send message to MIMI"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-r from-[#8656DB] to-[#4350EA] text-white shadow-sm transition-transform hover:scale-105"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[#D6B56D]/60 bg-[#D6B56D]/15 text-[#D6B56D] transition-colors hover:bg-[#D6B56D] hover:text-[#071426] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
               >
                 <Send className="h-3.5 w-3.5" />
               </button>
@@ -374,24 +386,23 @@ export default function MimiAssistant() {
         onClick={() => setIsOpen((prev) => !prev)}
         aria-expanded={isOpen}
         aria-label={isOpen ? 'Close MIMI assistant' : 'Chat with MIMI assistant'}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.96 }}
+        whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
         animate={
           shouldReduceMotion || isOpen
             ? undefined
             : {
-                y: [0, -5, 0],
-                rotate: [0, 2, -2, 0],
+                y: [0, -4, 0],
               }
         }
         transition={{
-          duration: 4.2,
+          duration: 4.6,
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="group relative flex items-center gap-2.5 rounded-full border border-white/95 bg-white/90 p-1.5 pr-4 shadow-lavender-float backdrop-blur-xl transition-all duration-300 hover:border-[#8656DB]/50"
+        className="group relative flex items-center gap-2.5 rounded-full border border-[#D6B56D]/65 bg-[#13243A]/92 p-1.5 pr-4 shadow-[0_14px_36px_rgba(3,9,19,0.75)] backdrop-blur-xl transition-all duration-300 hover:border-[#D6B56D] hover:shadow-gold-glow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D6B56D]"
       >
-        <div className="relative h-12 w-12 overflow-hidden rounded-full border-2 border-[#8656DB]/45 bg-[#EAE5FA]">
+        <div className="relative h-11 w-11 sm:h-12 sm:w-12 overflow-hidden rounded-full border border-[#D6B56D]/55 bg-[#071426]">
           <img
             src="/images/mimi.png"
             alt="MIMI robotic cat waving"
@@ -399,19 +410,16 @@ export default function MimiAssistant() {
           />
           <span
             aria-hidden="true"
-            className="mimi-blink-overlay pointer-events-none absolute inset-x-2 top-3.5 h-1.5 rounded-full bg-[#4350EA]/25"
+            className="mimi-blink-overlay pointer-events-none absolute inset-x-2 top-3.5 h-1.5 rounded-full bg-[#071426]/35"
           />
         </div>
 
         <div className="text-left">
-          <div className="flex items-center gap-1.5">
-            <p className="font-heading text-[11px] font-extrabold tracking-[0.14em] text-[#11111D] group-hover:text-[#4350EA] transition-colors">
-              MIMI
-            </p>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#B9F326]" />
-          </div>
-          <p className="flex items-center gap-1 font-body text-[11px] font-semibold text-[#77798A]">
-            <MessageCircle className="h-3 w-3 text-[#8656DB]" />
+          <p className="font-display text-[11px] tracking-[0.2em] text-[#F5F0E6] group-hover:text-[#D6B56D] transition-colors">
+            MIMI
+          </p>
+          <p className="flex items-center gap-1 text-[10px] text-[#8FA8C8]">
+            <MessageCircle className="h-2.5 w-2.5 text-[#D6B56D]" />
             <span>{isOpen ? 'Close' : 'Ask me'}</span>
           </p>
         </div>

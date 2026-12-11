@@ -11,7 +11,6 @@ import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
 import Certifications from './sections/Certifications';
-import Resume from './sections/Resume';
 import Contact from './sections/Contact';
 
 export default function App() {
@@ -19,7 +18,7 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen lavender-ambient-bg font-body text-[#11111D]">
+      <div className="relative min-h-screen luxury-ambient-bg font-sans text-[#F5F0E6]">
         <Preloader isVisible={loading} onComplete={() => setLoading(false)} />
         <ScrollProgress />
         <CursorSpotlight />
@@ -31,7 +30,6 @@ export default function App() {
           <Skills />
           <Projects />
           <Certifications />
-          <Resume />
           <Contact />
         </main>
 

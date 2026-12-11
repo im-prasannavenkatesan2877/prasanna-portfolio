@@ -4,40 +4,41 @@
 
 @layer base {
   html {
-    background-color: #EAE5FA;
-    color: #11111D;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #071426;
+    color: #F5F0E6;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     scroll-behavior: smooth;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #EAE5FA;
-    color: #11111D;
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: #071426;
+    color: #F5F0E6;
+    font-family: 'Space Grotesk', system-ui, sans-serif;
     overflow-x: hidden;
   }
 
+  /* Custom refined scrollbar */
   ::-webkit-scrollbar {
-    width: 8px;
+    width: 7px;
   }
 
   ::-webkit-scrollbar-track {
-    background: #EAE5FA;
+    background: #040B16;
   }
 
   ::-webkit-scrollbar-thumb {
-    background: rgba(134, 86, 219, 0.35);
+    background: #283B53;
     border-radius: 9999px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #8656DB;
+    background: #D6B56D;
   }
 }
 
-/* Soft ambient Lavender 3D Futurism background */
-@keyframes lavenderDrift {
+/* Subtle luxury animated navy + royal-blue + black ambient background */
+@keyframes navyDrift {
   0%,
   100% {
     background-position: 0% 50%;
@@ -47,37 +48,97 @@
   }
 }
 
-.lavender-ambient-bg {
+.luxury-ambient-bg {
   background:
-    radial-gradient(circle at 14% 18%, rgba(164, 91, 240, 0.16) 0%, transparent 44%),
-    radial-gradient(circle at 86% 24%, rgba(67, 80, 234, 0.12) 0%, transparent 46%),
-    radial-gradient(circle at 50% 80%, rgba(134, 86, 219, 0.08) 0%, transparent 50%),
-    linear-gradient(135deg, #EAE5FA 0%, #F0ECFF 52%, #EAE5FA 100%);
-  background-size: 150% 150%;
-  animation: lavenderDrift 24s ease-in-out infinite;
+    radial-gradient(circle at 16% 18%, rgba(214, 181, 109, 0.06) 0%, transparent 45%),
+    radial-gradient(circle at 82% 68%, rgba(20, 49, 91, 0.65) 0%, transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(4, 11, 22, 0.9) 0%, transparent 60%),
+    linear-gradient(135deg, #040B16 0%, #071426 42%, #0D203B 72%, #06101E 100%);
+  background-size: 160% 160%;
+  animation: navyDrift 24s ease-in-out infinite;
 }
 
-/* Subtle square grid pattern from visual reference */
-.bg-lavender-grid {
-  background-image:
-    linear-gradient(to right, rgba(134, 86, 219, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(134, 86, 219, 0.08) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* Frosted glass panel utility */
+.glass-panel {
+  background: rgba(19, 36, 58, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid #283B53;
 }
 
-/* Frosted white/lavender glass surfaces */
-.glass-lavender {
-  background: rgba(255, 255, 255, 0.78);
+/* Translucent white frosted glassmorphism (8-12% white opacity) for Skills */
+.glass-frosted-skill {
+  background: rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(134, 86, 219, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 18px 42px rgba(3, 9, 19, 0.45);
 }
 
-.glass-lavender-nav {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+.glass-frosted-skill:hover {
+  background: rgba(255, 255, 255, 0.115);
+  border-color: rgba(214, 181, 109, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(250, 240, 202, 0.2),
+    0 20px 48px rgba(3, 9, 19, 0.52),
+    0 0 24px rgba(214, 181, 109, 0.14);
+}
+
+.glass-nav {
+  background: rgba(5, 13, 27, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Subtle architectural grid lines */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, rgba(40, 59, 83, 0.18) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(40, 59, 83, 0.18) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Extremely subtle moving film grain overlay (transform-only for performance) */
+@keyframes filmGrainDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  25% {
+    transform: translate3d(-1.5%, 1%, 0);
+  }
+  50% {
+    transform: translate3d(1%, -1.5%, 0);
+  }
+  75% {
+    transform: translate3d(-1%, -1%, 0);
+  }
+}
+
+.cinematic-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: 0.045;
+  animation: filmGrainDrift 7s steps(4) infinite;
+  will-change: transform;
+}
+
+/* Slow Ken Burns subtle zoom for Hero portrait */
+@keyframes kenBurnsSlow {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.045) translate3d(0, -0.5%, 0);
+  }
+}
+
+.ken-burns-slow {
+  animation: kenBurnsSlow 20s ease-in-out infinite;
+  will-change: transform;
 }
 
 /* Preserved MIMI subtle blink */
@@ -91,7 +152,7 @@
   95%,
   97% {
     transform: scaleY(1);
-    opacity: 0.65;
+    opacity: 0.7;
   }
 }
 
@@ -100,37 +161,15 @@
   transform-origin: center;
 }
 
-/* Subtle slow gradient border drift for project cards */
-@keyframes borderFlow {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.lavender-border-flow {
-  background: linear-gradient(
-    120deg,
-    rgba(134, 86, 219, 0.28),
-    rgba(164, 91, 240, 0.42),
-    rgba(67, 80, 234, 0.32),
-    rgba(255, 255, 255, 0.85)
-  );
-  background-size: 220% 220%;
-  animation: borderFlow 10s ease-in-out infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .lavender-ambient-bg,
-  .mimi-blink-overlay,
-  .lavender-border-flow {
+  .luxury-ambient-bg,
+  .cinematic-grain,
+  .ken-burns-slow,
+  .mimi-blink-overlay {
     animation: none !important;
   }
 }
